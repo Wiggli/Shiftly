@@ -17,6 +17,7 @@
     "build:backend": "node scripts/build-backend.mjs",
     "test": "node --test tests/engine.cjs tests/setup.cjs tests/security.cjs tests/auth.cjs tests/sharing.cjs tests/navigation.cjs tests/simple-ui.cjs tests/standalone/database.cjs tests/standalone/auth.cjs tests/standalone/recovery-source.cjs tests/standalone/recovery-build.cjs",
     "typecheck": "tsc --noEmit",
+    "check:brief": "node scripts/check-brief.mjs",
     "test:pages": "node --test tests/standalone/pwa.cjs tests/standalone/session.cjs tests/standalone/profile.cjs tests/standalone/recovery.cjs",
     "test:mobile": "playwright test"
   },

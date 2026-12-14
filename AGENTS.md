@@ -26,3 +26,8 @@ Keep checks on every release; do not create recurring monitoring unless Andre ex
 - A push is not a completed release: inspect Publish Shiftly through its terminal result, then verify the live version and assets. The deploy job runs scripts/verify-live.mjs against GITHUB_SHA and must pass before claiming success. Investigate failed checks rather than bypassing them. The deliberate-gap mobile test must verify its injected fault takes effect, including overriding minimum-height safeguards.
 
 - Include tests/mobile/surfaces.spec.ts in phone UI validation. Review its saved screenshots for forms, settings, search, patterns, account/help, comparison, and empty, long-text and read-only samples. These sample fixtures must stay in memory and must never make real account or roster mutations.
+
+## Short development path
+
+- For compact output use `pnpm check:brief`. It runs typecheck, application tests, build, Pages and the full mobile suite. Read the relevant failure in `work/checks/` and inspect screenshots as above. Integration and live release checks still apply.
+- Schedule setup and shift definitions live in `GettingStarted` and `ShiftEditor`. Repetition uses `PatternEditor`, `PatternCard` and `ContinueRoster`. Clipboard UI uses `PhoneCalendar`, `RosterEditTools` and `PasteReview` under `app/ui/`. Start with `lib/roster-planning.ts` and `lib/roster-edit.ts` for date logic, then the named handler in `CalendarApp.tsx`. Focused coverage is in `tests/mobile/roster-planning.spec.ts`.

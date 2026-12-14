@@ -127,3 +127,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Removed unused imports, obsolete state, an unreachable rotation helper and unused arguments. TypeScript now checks unused locals and parameters.
 - The entry editor and Insights share the same elapsed-time calculation. Added a weekly overtime test covering a Malta clock change. Kept existing roster and privacy rules.
 - Reviewed the phone preview for Month, Week, Today, Schedule, More, search, entry editing and Insights with sample data. No physical iPhone test or real roster edit.
+
+## 14 December 2026 · Shift and rotation planning
+
+- Tested creating and assigning a night shift with existing overtime, copying an inclusive range, reviewing occupied dates, replacing with consent and undoing the paste. Notes, leave and overtime stay on their original dates.
+- Tested the suggested 12-day rotation, continuation after the final saved date and the offset after a partial cycle. The suggestion requires two matching repetitions and remains editable before saving.
+- Local checks passed with 140 application tests, 12 Pages tests, 192 mobile cases, the release verifier, CalDAV, sharing, edit sync and API fixtures. Reviewed phone samples in light and dark themes and the installed and browser previews in both orientations. No physical iPhone or real roster was used.
+- The compact check command retained 440 lines of local logs and printed five result lines, plus the package command. Actual AI token usage varies by task.

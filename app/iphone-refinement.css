@@ -257,3 +257,29 @@
   .calendar-screen .month-overtime{display:none}
  }
 }
+
+/* Schedule and clipboard controls share the calendar's existing theme. */
+.cycle-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cycle-options button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:44px;flex:1 0 auto;border-radius:12px;background:var(--bg);color:var(--accent);font-size:14px;font-weight:600;padding:6px 12px}
+.cycle-options button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.cycle-options button:disabled{opacity:.42}
+.cycle-options small{font-weight:400;font-variant-numeric:tabular-nums}
+.cycle-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:5px;margin:8px 0 16px;max-height:30vh;overflow:auto}
+.cycle-strip>div{display:grid;justify-items:center;gap:5px;padding:7px 0;background:var(--bg);border-radius:10px;font-size:14px;min-width:0}
+.cycle-strip .shift-chip{max-width:100%;overflow:hidden}
+.paste-rows{max-height:32vh;overflow:auto;margin-block:8px 16px}
+.paste-rows>div,.paste-replace{display:flex;align-items:center;gap:10px;min-height:44px;padding-block:8px;font-size:15px}
+.paste-rows>div{justify-content:space-between;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.paste-rows strong{text-align:right;overflow-wrap:anywhere}
+.paste-replace input[type=checkbox]{width:21px;height:21px;min-height:0;accent-color:var(--accent);flex:none}
+.calendar-screen .phone-edit-bar>button{padding-inline:6px;min-width:38px}
+.calendar-screen .phone-edit-bar>button:disabled{opacity:.45}
+@media(max-width:390px){
+ .calendar-screen .phone-edit-bar{gap:1px}
+ .calendar-screen .phone-edit-bar>button{padding-inline:4px;min-width:32px}
+ .calendar-screen .phone-edit-done svg{display:none}
+}
+.shift-name-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,1fr);gap:10px}
+.shift-name-fields>*{min-width:0}
+.sheet .cycle-options button[aria-pressed=true]{background:var(--primary-bg,var(--accent));color:var(--primary-ink,#fff)}
+@media(max-width:350px){.shift-name-fields{grid-template-columns:1fr}}

@@ -119,3 +119,22 @@ test('Overtime totals and individual previews use the occurrence date across clo
  assert.deepEqual(rows.map(row=>row.hours),[12,13]);
  for(const row of rows)assert.equal(entryMinutes(row.date,row.event,s.calendar.timezone),row.hours*60);
 });
+
+test('Cycle detection favours 12 days over a coincidental four-day suffix',()=>{
+ const {recentCycle}=require('../lib/roster-planning.ts');
+ const s=base();s.patterns=[];s.shifts.push({...s.shifts[2],id:'rest'});
+ const rotation='DDNRODNRODNR',codes={D:'day',N:'night',R:'rest',O:'off'};
+ s.occurrences=Array.from({length:48},(_,i)=>({date:E.addDays('2027-01-01',i),shiftId:codes[rotation[(i+9)%12]]}));
+ assert.equal(recentCycle(s).length,12);
+ s.occurrences.at(-3).deleted=true;
+ assert.equal(recentCycle(s).length,0);
+});
+test('Continuation keeps the phase of a partially completed cycle without modifying the original',()=>{
+ const {continuePattern}=require('../lib/roster-planning.ts');
+ const p={id:'a',start:'2026-12-29',items:['day','night','rest','off'],name:'DNRO',until:'2027-01-03',repeat:0};
+ const next=continuePattern(p,'b');
+ assert.equal(next.start,'2027-01-04');
+ assert.deepEqual(next.items,['rest','off','day','night']);
+ assert.equal(next.until,undefined);assert.equal(p.items[0],'day');
+ assert.throws(()=>continuePattern({...p,until:undefined},'b'));
+});
