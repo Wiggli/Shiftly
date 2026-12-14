@@ -114,7 +114,7 @@ for(const theme of ['light','dark']){
    await inspectSurface(page,info,'settings-'+heading+'-'+theme);
    await page.getByRole('button',{name:'All settings',exact:true}).click();
   }
-  await more(page);await page.getByRole('button',{name:'Insights Hours, days off and estimated pay'}).click();
+  await more(page);await page.getByRole('button',{name:'Insights Hours, overtime, leave and estimated pay'}).click();
   await expect(page.getByText('Planned duty hours',{exact:true})).toBeVisible();
   await inspectSurface(page,info,'insights-'+theme);
  });
@@ -134,7 +134,7 @@ for(const theme of ['light','dark']){
   for(const kind of ['overtime','leave','note']){
    await page.getByRole('button',{name:'Add '+kind,exact:true}).click();
    const dialog=page.getByRole('dialog');
-   if(kind==='overtime'){await dialog.getByLabel('From',{exact:true}).fill('19:00');await dialog.getByLabel('To',{exact:true}).fill('23:00');}
+   if(kind==='overtime'){await dialog.getByLabel('From',{exact:true}).fill('19:00');await dialog.getByLabel('To',{exact:true}).fill('23:00');await expect(dialog.locator('.time-feedback')).toContainText('4h');}
    await dialog.getByLabel(kind==='note'?'Note':'Note, optional',{exact:true}).fill('Sample '+kind+' entry');
    await inspectSurface(page,info,'quick-'+kind+'-'+theme);
    await dialog.getByRole('button',{name:'Save',exact:true}).click();

@@ -21,6 +21,12 @@ export function demoCalendar(date='2026-10-19',kind='dates'){
   snapshot.events[1].notes='Remember the training folder, the afternoon appointment and the updated handover notes.\nThis longer note checks wrapping without hiding the planned duty.';
   snapshot.events.push({...snapshot.events[0],id:'demo-long-entry',title:'A long appointment title that should wrap clearly',notes:'Details remain available when you open the selected date.'});
  }
+ if(kind==='overtime'){
+  const [ot,note,leave]=snapshot.events;
+  snapshot.events=[note,ot,{...ot,id:'night-ot',date:addDays(date,8),endTime:'07:00'},leave,
+   {...ot,id:'partial-ot',date:addDays(date,10),time:'19:30',endTime:'23:45'},
+   {...ot,id:'untimed-ot',date:addDays(date,12),time:'',endTime:''}];
+ }
  if(kind==='viewer')snapshot.role='viewer';
  return snapshot;
 }
