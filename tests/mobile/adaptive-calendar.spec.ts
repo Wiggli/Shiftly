@@ -89,3 +89,42 @@ test('selected-date inspector adapts without pushing navigation away',async({pag
  }
  await attach(page,info,'adaptive-busy-date');
 });
+
+test('overtime stays visible beside the duty even with a note first',async({page},info)=>{
+ await openCalendar(page,'2027-01-05','overtime');
+ const fifth=page.locator('[data-roster-date="2027-01-05"]');
+ await expect(fifth.locator('.ot-marker')).toHaveText('OT');
+ await expect(fifth.locator('.cell-shift strong')).toHaveText('R');
+ await expect(fifth).toHaveAccessibleName(/Overtime 19:00–23:00/);
+ const night=page.locator('[data-roster-date="2027-01-13"]');
+ await expect(night.locator('.ot-marker')).toBeVisible();
+ await night.click();
+ await expect(page.locator('.phone-peek-notes')).toContainText('OT 19:00–07:00 next day');
+ if(page.viewportSize()!.height>600){
+  await expect(night.locator('.month-overtime')).toHaveText('19–07');
+  await expect(fifth.locator('.entry-count')).toBeVisible();
+  expect(await night.locator('.month-overtime').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ }
+ await attach(page,info,'overtime-january');
+ await page.getByRole('button',{name:'Week',exact:true}).click();
+ await expect(night.locator('[data-overtime]')).toContainText('OT 19:00–07:00 next day');
+});
+
+test('More filters tools and restores them on clear',async({page})=>{
+ await openCalendar(page,'2027-01-05');
+ await page.locator('.mobile-nav').getByRole('button',{name:'More'}).click();
+ await page.getByLabel('Find a tool or setting').fill('apple');
+ await expect(page.locator('.more-row')).toHaveCount(1);
+ await expect(page.locator('.more-row')).toContainText('Calendar sync');
+ await page.getByLabel('Clear filter').click();
+ await expect(page.locator('.more-row').first()).toContainText('My schedule');
+});
+
+test('searching OT finds timed and untimed overtime without matching ordinary notes',async({page})=>{
+ await openCalendar(page,'2027-01-05','overtime');
+ await page.getByRole('button',{name:'Calendar menu',exact:true}).click();
+ await page.getByRole('button',{name:'Search calendar',exact:true}).click();
+ await page.getByRole('searchbox').fill('OT');
+ await expect(page.locator('.search-results .event-row')).toHaveCount(4);
+ await expect(page.locator('.search-results')).toContainText('19:00–07:00 next day');
+});

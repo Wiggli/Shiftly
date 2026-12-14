@@ -108,3 +108,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Expose Repeat on the phone selection bar; Copy remains in editing tools.
 - Jump to the latest planned date, suggest a cycle only when two consecutive complete cycles agree, and review before saving. Default to the end of the third calendar month from the start date.
 - Build, mobile layout, sync and release checks pending; no production roster changes made.
+
+## 14 December 2026 · Calendar readability and everyday navigation
+
+- Reproduced the narrow timed-entry layout with fictional January rest days. Month now reserves an OT marker beside the date, keeps the planned duty and uses compact ranges where space permits. Selecting a day reveals exact times and identifies overnight entries. Week, Agenda, Today, search and day details show both endpoints.
+- Checked mixed notes and overtime, missing times, a partial hour, dark and light themes, four to six calendar rows and the iPhone 18 Pro Max review page in Browser and Installed modes, portrait and landscape. Compact landscape prioritises the badge and planned duty. No production data was edited.
+- Reviewed Today’s planned shift progress and week markers, Schedule’s cycle position and saved-date range, More filtering, search shortcuts, entry duration and the Insights breakdown. Duration uses calendar time and the existing Malta clock-change rules. Paid duty calculations, storage and sync paths are unchanged.
+- Local build, type check, 137 application tests, 12 Pages tests and two release verifier tests passed. All 168 phone checks passed in Chromium and WebKit, along with CalDAV, edit sync, sharing and API integration checks. Physical iOS safe areas, keyboard, touch and VoiceOver still need device confirmation.

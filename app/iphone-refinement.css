@@ -207,3 +207,53 @@
 @media(prefers-reduced-motion:reduce){
  .calendar-screen .phone-day-peek{transition:none!important}
 }
+/* A dedicated marker stays visible even when the month has only room for a duty. */
+.ot-marker,.week-calendar [data-overtime] strong{
+ display:inline-flex;align-items:center;justify-content:center;
+ background:#ffdf80;color:#382600;box-shadow:inset 0 0 0 1px #68440035;
+ font:800 10px/16px var(--body);letter-spacing:.015em;border-radius:5px;padding:0 4px;
+}
+.calendar:not(.week-calendar) .date-num:has(.ot-marker){width:100%;justify-content:space-between}
+.date-num .ot-marker{order:-1}
+.month-overtime{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px 3px;align-self:stretch;font-size:12px;line-height:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.month-overtime small{font-size:10px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.week-calendar [data-overtime]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calendar-screen .week-calendar .cell-entry[data-overtime]{flex:none}
+.calendar-screen .week-calendar [data-overtime] strong{line-height:13px}
+.calendar:not(.week-calendar) .calendar-cell:has(.ot-marker){container-type:inline-size}
+@container (max-width:45px){
+ .date-num .ot-marker{font-size:9px;padding-inline:2px;line-height:14px}
+ .month-overtime{font-size:11px}
+}
+@media screen and (min-width:500px) and (max-height:500px){
+ .calendar-screen .calendar:not(.week-calendar) .date-num:has(.ot-marker){width:auto;gap:5px}
+ .calendar-screen .date-num .ot-marker{font-size:9px;line-height:13px}
+ .calendar-screen .month-overtime{display:none}
+ .calendar-screen .calendar:not(.week-calendar) .calendar-cell:has(.ot-marker) .cell-shift{margin-right:40px}
+}
+.search-shortcuts,.time-feedback,.shift-progress{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-shortcuts{margin-top:12px}
+.search-shortcuts button{min-height:44px;flex:1}
+.time-feedback,.shift-progress{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.time-feedback strong{color:var(--ink)}
+.shift-progress{margin-block:14px}
+.shift-progress progress{accent-color:var(--accent);height:9px;flex:1;min-width:80px}
+.schedule-range{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;margin:10px 0}
+.pattern-sequence [aria-current=step]{outline:2px solid var(--accent);outline-offset:2px;border-radius:9px}
+.simple-options .search-input{background:var(--surface);margin-bottom:16px}
+.simple-options .search-input input{font-size:16px}
+.ot-end{display:block}
+.entry-count{border-radius:4px;padding-inline:2px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.overtime-breakdown>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.overtime-breakdown small{display:block;color:var(--muted)}
+@media screen and (min-height:501px){
+ .calendar:not(.week-calendar) .date-entry-icon{order:-1;margin-left:0;margin-right:auto}
+ .calendar-screen .calendar:not(.week-calendar) .calendar-cell:has(.ot-marker){container-type:size}
+ @container (max-height:79px){
+  .calendar-screen .month-overtime .ot-end,.calendar-screen .month-overtime small{display:none}
+  .calendar-screen .calendar .calendar-cell:has(.ot-marker) .cell-shift{margin:auto 0;line-height:1;font-size:18px}
+ }
+ @container (max-height:56px){
+  .calendar-screen .month-overtime{display:none}
+ }
+}
