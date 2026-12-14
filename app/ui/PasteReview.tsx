@@ -79,9 +79,14 @@ export default function PasteReview({
             <div key={r.date}>
               <span>{label(r.date)}</span>
               <strong>
-                {r.current && keep
-                  ? 'Keep ' + r.current.name
-                  : (r.current ? r.current.name + ' → ' : '') + (r.incoming?.name || 'Clear shift')}
+                {r.current && keep ? (
+                  <>
+                    Keep {r.current.name}
+                    <small>Copied · {r.incoming?.name || 'Blank'}</small>
+                  </>
+                ) : (
+                  (r.current ? r.current.name + ' → ' : '') + (r.incoming?.name || 'Clear shift')
+                )}
               </strong>
             </div>
           ))}

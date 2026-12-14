@@ -53,6 +53,7 @@ test('two endpoints fill a range and paste protects occupied dates and notes', a
   await bar.getByText('Paste', { exact: true }).click();
   await expect(page.locator('.paste-rows>div')).toHaveCount(4);
   await expect(button(page, 'Choose another date or replace shifts')).toBeDisabled();
+  await expect(page.locator('.paste-rows small').first()).toHaveText('Copied · Rest');
   await capture(page, info, 'paste-conflicts');
   await page.getByLabel('Replace 4 existing shifts').check();
   await button(page, 'Paste 4 dates').click();

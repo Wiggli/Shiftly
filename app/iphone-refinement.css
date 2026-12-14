@@ -271,6 +271,7 @@
 .paste-rows>div,.paste-replace{display:flex;align-items:center;gap:10px;min-height:44px;padding-block:8px;font-size:15px}
 .paste-rows>div{justify-content:space-between;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .paste-rows strong{text-align:right;overflow-wrap:anywhere}
+.paste-rows strong small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
 .paste-replace input[type=checkbox]{width:21px;height:21px;min-height:0;accent-color:var(--accent);flex:none}
 .calendar-screen .phone-edit-bar>button{padding-inline:6px;min-width:38px}
 .calendar-screen .phone-edit-bar>button:disabled{opacity:.45}

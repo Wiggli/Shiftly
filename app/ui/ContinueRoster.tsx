@@ -35,8 +35,7 @@ export default function ContinueRoster({
   return (
     <Sheet title="Continue existing roster" onClose={onClose}>
       <p className="hint">
-        Your last saved shift is on {label(last)}. Choose the days to repeat from{' '}
-        <strong>{label(start)}</strong>.
+        Your last saved shift is on {label(last)}. The next cycle starts on {label(start)}.
       </p>
       <div className="cycle-options">
         {[...new Set([length, 4, 7, 12, 14, 28])]
