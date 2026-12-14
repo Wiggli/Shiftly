@@ -2,6 +2,9 @@
 import '../week-polish.css';
 import { entryTime, isOvertime, overtimeFirst } from './entryDisplay';
 import {
+  Timer,
+  Leaf,
+  StickyNote,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -56,6 +59,14 @@ export function PhoneCalendarHeader({
   return (
     <>
       <header className="phone-calendar-header">
+        <button
+          type="button"
+          className="phone-profile-button"
+          aria-label={identity ? 'Open account for ' + identity.name : 'Account and sign in'}
+          onClick={onAccount}
+        >
+          <AccountAvatar identity={identity} />
+        </button>
         <div className="phone-roster-group">
           <button type="button" className="phone-roster" onClick={onRoster}>
             <span className="phone-roster-copy">
@@ -83,14 +94,6 @@ export function PhoneCalendarHeader({
         </div>
         <button type="button" className="icon-button" aria-label="Calendar menu" onClick={onMenu}>
           <MoreHorizontal size={23} />
-        </button>
-        <button
-          type="button"
-          className="phone-profile-button"
-          aria-label={identity ? 'Open account for ' + identity.name : 'Account and sign in'}
-          onClick={onAccount}
-        >
-          <AccountAvatar identity={identity} />
         </button>
       </header>
       <div className="phone-month-bar">
@@ -125,6 +128,9 @@ export function PhoneCalendarHeader({
         >
           <ChevronLeft size={22} />
         </button>
+        <button type="button" className="phone-today" onClick={onToday}>
+          Today
+        </button>
         <button
           type="button"
           className="icon-button"
@@ -132,9 +138,6 @@ export function PhoneCalendarHeader({
           onClick={() => onMove(1)}
         >
           <ChevronRight size={22} />
-        </button>
-        <button type="button" className="phone-today" onClick={onToday}>
-          Today
         </button>
       </div>
     </>
@@ -207,13 +210,13 @@ export function PhoneDayPeek({
         {writable && (
           <div className="phone-peek-actions">
             <button type="button" aria-label="Add overtime" onClick={() => onQuick('overtime')}>
-              OT
+              <Timer size={17} />OT
             </button>
             <button type="button" aria-label="Add leave" onClick={() => onQuick('leave')}>
-              Leave
+              <Leaf size={17} />Leave
             </button>
             <button type="button" aria-label="Add note" onClick={() => onQuick('note')}>
-              Note
+              <StickyNote size={17} />Note
             </button>
           </div>
         )}

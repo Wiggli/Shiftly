@@ -1,4 +1,4 @@
-/* The calendar keeps each saved shift colour local to its duty. */
+/* Shared surfaces and controls */
 :root {
   --planner-blue:#1357ca;
   --planner-wash:#e5efff;
@@ -28,22 +28,6 @@
   .calendar-screen .calendar {border:0;border-radius:18px;background:var(--surface);box-shadow:var(--planner-shadow)}
   .calendar-screen .calendar .weekday-row {background:var(--surface);border-color:var(--planner-rule)}
   .calendar-screen .weekday-row span {text-transform:uppercase;letter-spacing:.045em;font-size:10px;font-weight:700}
-  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell {
-    background:var(--surface);color:var(--ink);border-color:var(--planner-rule)
-  }
-  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell.outside {background:color-mix(in srgb,var(--surface) 60%,var(--bg));color:var(--muted)}
-  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell.selected {
-    background:var(--planner-wash);box-shadow:inset 0 0 0 2px var(--planner-blue);border-radius:10px
-  }
-  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell:focus-visible {outline:3px solid var(--planner-blue);outline-offset:-3px}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num {color:inherit;font-variant-numeric:tabular-nums}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell.today .date-label {background:var(--planner-blue);color:var(--surface)}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell.duty-coloured .cell-shift {
-    background:var(--duty-cell-bg);color:var(--duty-cell-ink);border-radius:8px;
-    box-shadow:inset 0 0 0 1px #0f172a0b;align-items:center;justify-content:center;gap:2px
-  }
-  .calendar-screen .calendar:not(.week-calendar) .month-overtime {background:var(--planner-gold);color:#472c00;border-radius:5px}
-  .calendar-screen .calendar:not(.week-calendar) .cell-entries {color:var(--ink)}
   .calendar-screen .phone-day-peek {background:var(--surface);border:0;border-radius:17px;box-shadow:var(--planner-shadow)}
   .calendar-screen .phone-peek-actions button {border-radius:12px;background:var(--planner-wash);color:var(--planner-blue);font-weight:650}
   .calendar-screen .phone-peek-actions button:first-child {background:var(--planner-gold);color:#472c00}
@@ -51,21 +35,6 @@
   .app-shell .mobile-nav button.active .tab-icon {background:var(--planner-wash);color:var(--planner-blue);border-radius:12px}
   .app-shell .mobile-nav button.active .tab-label {color:var(--planner-blue)}
 }
-@media screen and (min-height:501px) {
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell.duty-coloured .cell-shift {
-    align-self:stretch;width:100%;height:44%;max-height:46px;min-height:0;flex:0 1 auto
-  }
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell.duty-coloured .cell-shift strong {font-size:.88em}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num {width:100%;justify-content:center}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num:has(.ot-marker,.date-entry-icon) {justify-content:space-between}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num .date-label {text-decoration:none}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell:has(.month-overtime) .cell-shift {height:35%}
-  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .month-overtime {margin-top:2px}
-  .calendar-screen .week-calendar .month-grid .calendar-cell {border-color:var(--planner-rule);border-radius:0}
-  .calendar-screen .week-calendar .month-grid .calendar-cell.selected {box-shadow:inset 4px 0 var(--planner-blue);border-radius:0}
-  .calendar-screen .week-calendar .week-duty-icon {border-radius:12px}
-}
-
 /* A clear current shift, then the next working days. */
 @media screen {
   .app-shell .today-view .today-feature {
@@ -137,39 +106,161 @@
   .calendar-screen .week-calendar .calendar-cell .cell-entry-text {font-size:12px;line-height:16px}
 }
 
-/* Size the compact fallback from the actual row, including six-week months. */
-@media screen and (min-height:501px) {
-  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell {container-type:size}
-  @container (min-height:61px) and (max-height:79px) {
-    .calendar-screen .calendar-cell .month-overtime:has(.ot-end) {font-size:11px;line-height:12px}
-    .calendar-screen .calendar-cell .month-overtime .ot-end {display:block}
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell.duty-coloured:has(.ot-end) .cell-shift {
-      height:calc(100cqh - 47px);max-height:26px;font-size:16px;line-height:1
-    }
-  }
-  @container (max-height:60px) {
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num,
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-label {
-      min-height:14px;height:14px;min-width:14px;font-size:11px;line-height:14px
-    }
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num .ot-marker {
-      font-size:9px;line-height:13px;padding:0 2px
-    }
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell.duty-coloured .cell-shift {
-      height:clamp(13px,calc(100cqh - 15px),25px);font-size:clamp(13px,38cqh,17px);
-      line-height:1;flex-wrap:nowrap;border-radius:5px;padding:0
-    }
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell .cell-shift>span {font-size:11px}
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell :is(.month-overtime,.cell-entries,.cell-shift small) {display:none}
-  }
-  @container (max-width:38px) {
-    .calendar-screen .calendar:not(.week-calendar) .calendar-cell .cell-shift:has(strong)>span {display:none}
-  }
-}
-@media screen and (min-height:501px) and (max-height:750px) {
-  .calendar-screen .calendar-main .calendar:not(.week-calendar) .month-grid>.calendar-cell {padding:1px 2px}
-}
-
 @media (max-width:370px) {
   .phone-peek-duty .change-duty-label {display:none}
+}
+
+/* Each date owns the entire tile. Selection never replaces the saved colour. */
+@media screen {
+  .calendar-screen .calendar:not(.week-calendar) {
+    background:transparent;border-radius:0;box-shadow:none
+  }
+  .calendar-screen .calendar:not(.week-calendar) .weekday-row {
+    background:transparent;border:0;gap:4px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .weekday-row span {
+    font-size:11px;letter-spacing:.06em;font-weight:650
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid {
+    background:transparent;gap:4px
+  }
+  .calendar-screen .calendar-main .calendar:not(.week-calendar) .month-grid>.calendar-cell {
+    --tile-fill:var(--duty-cell-bg,var(--surface));
+    --tile-text:var(--duty-cell-ink,var(--ink));
+    background:var(--tile-fill);color:var(--tile-text);border:0;border-radius:11px;
+    padding:0;box-shadow:inset 0 0 0 1px #0f172a0b;position:relative;
+    opacity:1;container-type:size;isolation:isolate
+  }
+  .calendar-screen .calendar-main .calendar:not(.week-calendar) .month-grid>.calendar-cell.outside {
+    opacity:.68
+  }
+  .calendar-screen .calendar-main .calendar:not(.week-calendar) .month-grid>.calendar-cell:is(.selected,:focus-visible) {
+    outline:none;opacity:1;box-shadow:inset 0 0 0 2px var(--tile-text),inset 0 0 0 4px var(--tile-fill),inset 0 0 0 5px var(--tile-text)
+  }
+  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-num {
+    display:flex;align-items:center;justify-content:space-between;gap:0;order:0;
+    color:inherit;font-weight:700;font-variant-numeric:tabular-nums;margin:0
+  }
+  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .date-label {
+    text-decoration:none;color:inherit;font-weight:inherit;line-height:1
+  }
+  .calendar-screen .calendar:not(.week-calendar) .calendar-cell.today .date-label {
+    background:var(--tile-text);color:var(--tile-fill);border-radius:50%
+  }
+  .calendar-screen .calendar:not(.week-calendar) .date-num :is(.date-entry-icon,.ot-marker,.date-duty-icon) {
+    order:1;margin:0;flex-shrink:0
+  }
+  .calendar-screen .calendar:not(.week-calendar) .date-num .ot-marker {
+    font-size:10px;line-height:16px;padding:0 3px;border-radius:5px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift {
+    background:none;color:inherit;border:0;padding:0;margin:0;min-height:0;
+    justify-content:center;align-items:center;line-height:1;letter-spacing:-.03em;gap:1px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .cell-shift strong {font-weight:680;line-height:1.04}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.outside .cell-shift {opacity:1}
+  .calendar-screen .calendar:not(.week-calendar) .calendar-cell .cell-entries {color:inherit}
+  .calendar-screen .calendar:not(.week-calendar) .month-overtime {
+    background:var(--planner-gold);color:#322300;border-radius:5px;font-weight:750
+  }
+  .calendar-screen .phone-peek-actions button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px}
+  .calendar-screen .phone-profile-button {background:var(--surface);border-radius:50%}
+  .calendar-screen .phone-calendar-header>.icon-button {background:var(--surface);border-radius:50%;color:var(--ink)}
+  .calendar-screen .phone-month-bar button {background:var(--surface);border-radius:0;color:var(--planner-blue);padding:0}
+  .calendar-screen .phone-month-bar button:first-of-type {border-radius:22px 0 0 22px}
+  .calendar-screen .phone-month-bar button:last-of-type {border-radius:0 22px 22px 0}
+  .calendar-screen .phone-month-bar {gap:0}
+  .calendar-screen .phone-month-bar h1 {margin-right:6px}
+  .calendar-screen .phone-view-switch button[aria-pressed=true] {background:#164fba;color:white}
+  .calendar-screen .phone-calendar-toolbar .phone-edit-toggle {background:var(--surface);border-radius:13px;color:var(--planner-blue);padding-inline:9px}
+}
+@media screen and (min-height:501px) {
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num {
+    position:absolute;inset:5px 5px auto;width:auto;font-size:14px;min-height:0;height:21px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-label {
+    min-height:0;min-width:0;width:21px;height:21px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .date-duty-icon {font-size:15px;line-height:1}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift {
+    position:absolute;inset:27px 3px 20px;width:auto;max-width:none;flex-direction:column;
+    font-size:clamp(20px,30cqh,36px);flex-wrap:nowrap
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift strong {
+    font-size:min(1em,68cqw);max-width:100%
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift.long-duty>strong {font-size:min(17px,30cqw)}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift.icon-only span {font-size:min(29px,36cqh)}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift {
+    bottom:20px;font-size:clamp(16px,30cqh,36px)
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell:has(.ot-end) .cell-shift {bottom:30px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell :is(.month-overtime,.cell-entries,.cell-events) {
+    position:absolute;inset:auto 5px 6px;margin:0;padding:0;max-width:none;justify-content:center;text-align:center
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime {
+    line-height:16px;font-size:min(12px,22cqw);gap:1px;flex-wrap:nowrap
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime:has(.ot-end) {line-height:12px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .month-overtime .ot-end {display:block}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .cell-entries .cell-entry-text {color:inherit;font-weight:650}
+  @container (max-height:82px) {
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num {top:4px;height:17px;font-size:13px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-label {height:17px;width:17px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift {top:21px;bottom:15px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift {font-size:clamp(13px,calc(100cqh - 54px),22px)}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift small {display:none}
+  }
+  @container (max-height:60px) {
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num {top:3px;left:4px;right:4px;font-size:11px;height:15px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-label {height:15px;width:15px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num .ot-marker {font-size:8px;line-height:13px;padding:0 2px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-duty-icon {font-size:11px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift,
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift {
+      top:18px;bottom:4px;font-size:clamp(11px,calc(100cqh - 24px),20px)
+    }
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell :is(.month-overtime,.cell-entries,.cell-events,.cell-shift small) {display:none}
+  }
+}
+@media screen and (max-height:500px) {
+  .calendar-screen .phone-peek-actions svg,.calendar-screen .date-duty-icon {display:none}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid {gap:2px}
+  .calendar-screen .calendar-main .calendar:not(.week-calendar) .month-grid>.calendar-cell {border-radius:6px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num {top:50%;transform:translateY(-50%);left:6px;right:auto}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift {margin-left:31px;margin-right:5px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell:has(.ot-marker) .cell-shift {margin-left:48px}
+}
+
+@media screen and (min-height:501px) {
+  /* Keep comparisons in flow instead of stacking their labels over a duty. */
+  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell:has(.roster-cell-line,.overlay-shift) {
+    display:flex;flex-direction:column;gap:1px;align-items:stretch;justify-content:center;
+    padding:3px
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell:has(.roster-cell-line,.overlay-shift) :is(.date-num,.cell-shift,.cell-entries,.month-overtime,.roster-cell-line,.overlay-shift) {
+    position:static;flex-shrink:1;min-height:0;margin:0;padding:0;line-height:1.1
+  }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid>.calendar-cell:has(.roster-cell-line,.overlay-shift) .cell-shift {font-size:16px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .roster-cell-line span {display:none}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .roster-cell-line {justify-content:center}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift small {display:none}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift:has(small) {bottom:6px}
+}
+@media screen {
+  .calendar-screen .calendar.week-calendar {background:transparent;box-shadow:none;border-radius:0}
+  .calendar-screen .calendar.week-calendar .month-grid {gap:4px;background:transparent}
+  .calendar-screen .calendar.week-calendar .month-grid>.calendar-cell {
+    background:var(--duty-cell-bg,var(--surface))!important;color:var(--duty-cell-ink,var(--ink));
+    border:none;border-radius:13px
+  }
+  .calendar-screen .calendar.week-calendar .month-grid>.calendar-cell::before {display:none}
+  .calendar-screen .calendar.week-calendar .month-grid>.calendar-cell.selected {
+    box-shadow:inset 0 0 0 2px currentColor,inset 0 0 0 4px var(--duty-cell-bg,var(--surface)),inset 0 0 0 5px currentColor!important
+  }
+  .calendar-screen .calendar.week-calendar .month-grid .date-num {
+    background:var(--surface);color:var(--ink);border-radius:10px;padding:3px;margin:0 2px
+  }
+  .calendar-screen .calendar.week-calendar .month-grid .calendar-cell :is(.week-duty-copy strong,.week-duty-time,.week-duty-time small,.cell-entry,.cell-entry-time,.cell-entry-text,.cell-entry-more) {color:inherit}
+  .calendar-screen .calendar.week-calendar .week-duty-icon {background:#ffffff48}
 }

@@ -154,7 +154,6 @@
     --calendar-duty-size:25px;
     --calendar-secondary-size:11.5px;
   }
-  .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(29)):not(:has(.month-grid>.calendar-cell:nth-child(36))) .calendar-cell{padding:6px 4px}
   .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(29)):not(:has(.month-grid>.calendar-cell:nth-child(36))) .phone-day-peek{flex-basis:92px;height:92px}
   .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(29)):not(:has(.month-grid>.calendar-cell:nth-child(36))) .phone-day-peek:has(.phone-peek-notes){flex-basis:106px;height:106px}
 
@@ -164,8 +163,6 @@
     --calendar-duty-size:20px;
     --calendar-secondary-size:10.5px;
   }
-  .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(36)) .calendar-cell{padding:4px 3px}
-  .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(36)) .calendar .calendar-cell .cell-shift{margin:4px 0 2px}
   .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(36)) .calendar .calendar-cell .cell-shift.long-duty>strong{font-size:16.5px}
   .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(36)) .cell-entries{max-height:28px;margin-block:1px}
   .calendar-screen .calendar-main:has(.month-grid>.calendar-cell:nth-child(36)) .phone-day-peek{flex-basis:82px;height:82px;margin-block:5px}
@@ -177,7 +174,6 @@
     --calendar-duty-size:27px;
     --calendar-secondary-size:12px;
   }
-  .calendar-screen .calendar-main:not(:has(.month-grid>.calendar-cell:nth-child(29))) .calendar-cell{padding:7px 5px}
   .calendar-screen .calendar-main:not(:has(.month-grid>.calendar-cell:nth-child(29))) .phone-day-peek{flex-basis:106px;height:106px}
 
   /* The inspector is compact for quiet dates and expands only for real annotations. */

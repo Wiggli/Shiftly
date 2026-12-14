@@ -157,7 +157,7 @@
  .calendar-screen .calendar .calendar-cell .cell-shift.long-duty>strong{font-size:18px}
 }
 @media screen {
- .calendar-screen .calendar .calendar-cell.outside{--duty-cell-ink:var(--ink)!important}
+
  .calendar-screen .calendar-cell.outside .cell-shift{opacity:.75}
 }
 @media screen and (max-width:800px) and (min-height:601px){
@@ -237,7 +237,7 @@
 @media screen{
  .calendar-screen .week-calendar .weekday-row{display:none}
  .calendar-screen .week-calendar .month-grid{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
- .calendar-screen .week-calendar .calendar-cell{flex:1 0 64px;min-height:64px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:12px;row-gap:3px;padding:8px 12px 8px 8px;background:var(--surface)!important;color:var(--ink)!important;border:0;border-left:5px solid var(--duty-cell-bg,var(--line));border-bottom:1px solid var(--line);text-align:left}
+ .calendar-screen .week-calendar .calendar-cell{flex:1 0 64px;min-height:64px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:12px;row-gap:3px;padding:8px 12px 8px 8px;background:var(--surface);color:var(--ink);border:0;border-left:5px solid var(--duty-cell-bg,var(--line));border-bottom:1px solid var(--line);text-align:left}
  .calendar-screen .week-calendar .calendar-cell:last-child{border-bottom:0}
  .calendar-screen .week-calendar .calendar-cell.outside{opacity:1}
  .calendar-screen .week-calendar .calendar-cell.selected{background:var(--accent-soft)!important;box-shadow:inset 0 0 0 2px var(--accent)}

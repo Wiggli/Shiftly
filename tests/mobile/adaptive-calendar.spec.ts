@@ -143,3 +143,23 @@ test('compact duty labels fit and minute-specific OT shows both endpoints',async
   nodes.filter(el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1).length
  )).toBe(0);
 });
+
+test('saved duty colour fills the entire date before and after selection',async({page})=>{
+ await openCalendar(page,'2027-01-05','overtime','dark');
+ for(const view of ['Month','Week']){
+  if(view==='Week')await page.getByRole('button',{name:'Week',exact:true}).click();
+  const cell=page.locator('[data-roster-date="2027-01-07"]');
+  const matchesColour=()=>cell.evaluate(el=>{
+   const style=getComputedStyle(el);
+   const probe=document.createElement('span');
+   probe.style.color=style.getPropertyValue('--duty-cell-bg');
+   el.appendChild(probe);
+   const matches=!!probe.style.color && style.backgroundColor===getComputedStyle(probe).color;
+   probe.remove();
+   return matches;
+  });
+  await expect.poll(matchesColour).toBe(true);
+  await cell.click();
+  await expect.poll(matchesColour).toBe(true);
+ }
+});
