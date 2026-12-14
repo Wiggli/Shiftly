@@ -121,3 +121,9 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - The open Calendar and Today tabs derived the date from independent one-minute timers. After returning from the background across the calendar's midnight, the old Today marker and date could stay visible until the timers ran. Update one shared clock on visibility, focus and page restoration, keeping the existing minute refresh and the calendar's configured timezone.
 - Keep the selected date being reviewed unchanged. An active overnight duty still opens its start date while the Today marker moves to the new calendar date. No settings, planned duties, permissions, backend or synced data change.
 - Reproduce with the built iPhone preview, freeze the scheduled tick while crossing Malta midnight and return through the actual date marker, Today and View day controls. Verify in portrait/landscape with the fictional empty and rotation presets. See [Document visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event) and [page restoration](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event).
+
+## 14 December 2026 · Maintenance
+
+- Removed unused imports, obsolete state, an unreachable rotation helper and unused arguments. TypeScript now checks unused locals and parameters.
+- The entry editor and Insights share the same elapsed-time calculation. Added a weekly overtime test covering a Malta clock change. Kept existing roster and privacy rules.
+- Reviewed the phone preview for Month, Week, Today, Schedule, More, search, entry editing and Insights with sample data. No physical iPhone test or real roster edit.

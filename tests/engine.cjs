@@ -107,3 +107,15 @@ test('Overtime summaries respect DST, recurrence and incomplete times without in
  assert.deepEqual(entrySummary(s,'2026-10-24','2026-10-25'),{leaveDays:0,overtimeHours:13,overtimeEntries:3,untimedOvertime:2});
  assert.deepEqual(entrySummary(s,'','2026-10-25'),{leaveDays:0,overtimeHours:0,overtimeEntries:0,untimedOvertime:0});
 });
+
+test('Overtime totals and individual previews use the occurrence date across clock changes',()=>{
+ const {entryMinutes}=require('../lib/entry-duration.ts');
+ const {entrySummary}=require('../lib/entry-summary.ts');
+ const s=base();
+ s.events=[{id:'weekly',title:'Overtime',entryType:'overtime',date:'2026-10-17',recurrence:'weekly',time:'19:00',endTime:'07:00'}];
+ const rows=[];
+ const totals=entrySummary(s,'2026-10-17','2026-10-24',rows);
+ assert.equal(totals.overtimeHours,25);
+ assert.deepEqual(rows.map(row=>row.hours),[12,13]);
+ for(const row of rows)assert.equal(entryMinutes(row.date,row.event,s.calendar.timezone),row.hours*60);
+});

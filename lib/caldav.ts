@@ -1,5 +1,5 @@
 import {env} from '../standalone/server/runtime';
-import {addDays,dayNumber,calendarDate,resolveShift,Snapshot,zonedInstant} from './engine';
+import {addDays,dayNumber,calendarDate,resolveShift,Snapshot} from './engine';
 import {calendarICS,foldCalendarLine,parseCalendarDate} from './ics';
 import {calendarRosters,rosterSnapshot} from './rosters';
 import {validateRecord} from './validation';
@@ -111,7 +111,7 @@ export async function handleCalDAV(request:Request){
  if(method==='OPTIONS')return new Response(null,{status:200,headers:{...baseHeaders,'DAV':dav,'Allow':allow}});
  if(method==='PROPFIND'){
   const body=await request.text();if(body.length>64000||/<!DOCTYPE|<!ENTITY/i.test(body))return new Response('Invalid properties',{status:400,headers:baseHeaders});const requested=requestedProperties(body);
-  const relative=path.join('/'),depth=request.headers.get('depth')||'0',principalPath=`${root}principal/`,properties=(a.group==='calendar'&&!a.options.groupByType?a.meta.properties:a.meta.collectionProperties?.[a.group])||{};
+  const relative=path.join('/'),depth=request.headers.get('depth')||'0',principalPath=`${root}principal/`;
   const identity=`<D:current-user-principal><D:href>${principalPath}</D:href></D:current-user-principal><D:principal-URL><D:href>${principalPath}</D:href></D:principal-URL><D:owner><D:href>${principalPath}</D:href></D:owner>`,privileges='<D:current-user-privilege-set><D:privilege><D:read/></D:privilege><D:privilege><D:write/></D:privilege></D:current-user-privilege-set>';
   const principal=`${identity}<D:displayname>Shiftly account</D:displayname><D:resourcetype><D:principal/></D:resourcetype><C:calendar-home-set><D:href>${root}</D:href></C:calendar-home-set>`;
   const home=`${identity}<D:displayname>Shiftly calendars</D:displayname><D:resourcetype><D:collection/></D:resourcetype><C:calendar-home-set><D:href>${root}</D:href></C:calendar-home-set><CS:getctag>${ctag(a)}</CS:getctag>`;

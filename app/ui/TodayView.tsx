@@ -1,6 +1,6 @@
 'use client';
 import {entryTime,overtimeFirst} from './entryDisplay';
-import {durationLabel} from './TimeFeedback';
+import {durationLabel} from '../../lib/entry-duration';
 import UpcomingRoster from './UpcomingRoster';
 import {MapPin} from 'lucide-react';
 import {addDays,resolveShift,eventsOn,calendarDate,nextWorkingShift,type Event,type Snapshot} from '../../lib/engine';

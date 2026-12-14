@@ -1,5 +1,4 @@
 'use client';
-import React from 'react';
 import {Heart} from 'lucide-react';
 import {resolveShift,isWorking,eventsOn} from '../../lib/engine';
 import {rosterSnapshot,Roster} from '../../lib/rosters';

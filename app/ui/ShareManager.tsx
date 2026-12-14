@@ -1,5 +1,5 @@
 'use client';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {Share2,Shield,Check,Copy} from 'lucide-react';
 import SignInLink from './SignInLink';
 import {visibleRosters} from '../../lib/rosters';

@@ -1,5 +1,5 @@
 'use client';
-import React,{useState} from 'react';
+import {useState} from 'react';
 import {ChevronLeft,ChevronRight,Plus,Trash2} from 'lucide-react';
 import {Pattern,Shift,addDays,isDate} from '../../lib/engine';
 import {shiftChoices} from '../../lib/shift-choices';

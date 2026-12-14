@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect} from '@playwright/test';
 test('Shared schedules keep ownership, permissions, live records and revocation clear across accounts',async({browser,page,request},info)=>{
  test.setTimeout(90000);
  const stamp=crypto.randomUUID(),andre={id:'andre-'+stamp,name:'Andre'},maria={id:'maria-'+stamp,name:'Maria'},john={id:'john-'+stamp,name:'John'};

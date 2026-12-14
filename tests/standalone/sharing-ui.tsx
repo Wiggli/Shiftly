@@ -1,5 +1,4 @@
 // Bundled only into a temporary test server, never into the Pages artifact.
-import React from 'react';
 import {createRoot} from 'react-dom/client';
 import CalendarApp from '../../app/ui/CalendarApp';
 import {AuthenticatedStream} from '../../lib/authenticated-stream';

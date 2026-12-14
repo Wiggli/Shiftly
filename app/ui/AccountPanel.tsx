@@ -1,5 +1,5 @@
 'use client';
-import React,{useEffect,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {Settings,Share2,Shield,LogOut,ChevronRight} from 'lucide-react';
 import {Sheet} from './primitives';
 import SignInLink from './SignInLink';

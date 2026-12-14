@@ -1,13 +1,13 @@
 'use client';
-import React,{useEffect,useState} from 'react';
-import {CalendarDays,Layers,Download,Clock,SlidersHorizontal,ChevronRight,ChevronLeft,Plus,Check} from 'lucide-react';
+import {useEffect,useState} from 'react';
+import {CalendarDays,Layers,Download,Clock,SlidersHorizontal,ChevronRight,ChevronLeft,Plus} from 'lucide-react';
 import {shiftChoices} from '../../lib/shift-choices';
 import {Shift} from '../../lib/engine';
 import {calendarGroups} from '../../lib/calendar-appearance';
 import CalendarConnectionHelp from './CalendarConnectionHelp';
 import IPhoneCalendarGuide from './IPhoneCalendarGuide';
 import IPhoneCalendarSetup from './IPhoneCalendarSetup';
-import {Sheet,Field,ShiftChip,CopyField} from './primitives';
+import {Field,ShiftChip,CopyField} from './primitives';
 const sections=[['appearance','Appearance','Theme and calendar layout',SlidersHorizontal],['shifts','Shift types','Create, edit and restore shifts',Layers],['calendars','Schedule spaces','Advanced separation and timezones',CalendarDays],['sync','Calendar sync','Apple, Google, Outlook & more',CalendarDays],['data','Backup & files','Import, export and keep a copy',Download],['history','Change history','Review recent saved changes',Clock]] as const;
 export default function SettingsView({s,identity,theme,setTheme,onSettings,openShift,modal,exportData,command,load,mutate,initialSection=''}:any){
  const settings=s.calendar.settings||{},[section,setSection]=useState(initialSection),[error,setError]=useState(''),[dragged,setDragged]=useState(''),[feedRoster,setFeedRoster]=useState(s.activeRosterId||'main'),[feedStatus,setFeedStatus]=useState<'loading'|'connected'|'disconnected'>('loading'),[feedIncludeOff,setFeedIncludeOff]=useState(true),[feedBusy,setFeedBusy]=useState(false),[feedUrl,setFeedUrl]=useState(''),[feedError,setFeedError]=useState(''),[davCheck,setDavCheck]=useState(0),[davStatus,setDavStatus]=useState<'loading'|'connected'|'disconnected'|'error'>('loading'),[davBusy,setDavBusy]=useState(false),[davCredentials,setDavCredentials]=useState<any>(null),[davError,setDavError]=useState('');

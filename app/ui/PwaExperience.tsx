@@ -1,6 +1,6 @@
 'use client';
 import {appAsset} from '../../lib/app-assets';
-import React,{useEffect,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {measureAppLayout} from '../../lib/app-viewport';
 import {Download,Share2,WifiOff,RefreshCw,Check,Smartphone,ShieldCheck} from 'lucide-react';
 import {Sheet} from './primitives';
