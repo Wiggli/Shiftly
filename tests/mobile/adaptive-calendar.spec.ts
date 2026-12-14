@@ -104,6 +104,8 @@ test('overtime stays visible beside the duty even with a note first',async({page
  if(page.viewportSize()!.height>600){
   await expect(night.locator('.month-overtime')).toHaveText('19–07');
   await expect(fifth.locator('.entry-count')).toBeVisible();
+  expect(await fifth.locator('.entry-count').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  expect(await fifth.locator('.month-overtime').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   expect(await night.locator('.month-overtime').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  }
  await attach(page,info,'overtime-january');

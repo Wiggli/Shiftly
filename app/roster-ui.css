@@ -201,6 +201,10 @@
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime {
     line-height:16px;font-size:min(12px,22cqw);gap:1px;flex-wrap:nowrap
   }
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime:has(.entry-count) {
+    font-size:min(11px,20cqw);letter-spacing:-.03em;gap:2px
+  }
+  .calendar-screen .month-grid .month-overtime .entry-count {flex:none;padding-inline:1px;letter-spacing:0}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime:has(.ot-end) {line-height:12px}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .month-overtime .ot-end {display:block}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .cell-entries .cell-entry-text {color:inherit;font-weight:650}
