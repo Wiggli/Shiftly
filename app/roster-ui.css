@@ -194,7 +194,7 @@
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift {
     bottom:20px;font-size:clamp(16px,30cqh,36px)
   }
-  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell:has(.ot-end) .cell-shift {bottom:30px}
+  .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell:has(.ot-end,.entry-count) .cell-shift {bottom:30px}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell :is(.month-overtime,.cell-entries,.cell-events) {
     position:absolute;inset:auto 5px 6px;margin:0;padding:0;max-width:none;justify-content:center;text-align:center
   }
@@ -202,9 +202,9 @@
     line-height:16px;font-size:min(12px,22cqw);gap:1px;flex-wrap:nowrap
   }
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime:has(.entry-count) {
-    font-size:min(11px,20cqw);letter-spacing:-.03em;gap:2px
+    flex-direction:column;line-height:13px;font-size:min(12px,22cqw);gap:0
   }
-  .calendar-screen .month-grid .month-overtime .entry-count {flex:none;padding-inline:1px;letter-spacing:0}
+  .calendar-screen .month-grid .month-overtime .entry-count {flex:none;line-height:11px;width:100%;letter-spacing:0}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .month-overtime:has(.ot-end) {line-height:12px}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .month-overtime .ot-end {display:block}
   .calendar-screen .calendar:not(.week-calendar) .month-grid .cell-entries .cell-entry-text {color:inherit;font-weight:650}
@@ -214,6 +214,10 @@
     .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .cell-shift {top:21px;bottom:15px}
     .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift {font-size:clamp(13px,calc(100cqh - 54px),22px)}
     .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell.has-note-shift .cell-shift small {display:none}
+  }
+  @container (max-height:86px) {
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell:has(.entry-count) .cell-shift {bottom:21px}
+    .calendar-screen .calendar:not(.week-calendar) .month-grid .month-overtime .entry-count {display:none}
   }
   @container (max-height:60px) {
     .calendar-screen .calendar:not(.week-calendar) .month-grid .calendar-cell .date-num {top:3px;left:4px;right:4px;font-size:11px;height:15px}
