@@ -113,6 +113,14 @@ export default function MoreView({ onPage, onModal, onSettings, shared = false, 
         )
       ) : (
         <>
+          <div className="settings-shortcuts" role="group" aria-label="Quick settings">
+            {shortcuts.map(([title, description, Icon, action]) => (
+              <button key={title} onClick={action} aria-description={description}>
+                <Icon size={21} />
+                {title === 'Schedule spaces' ? 'Calendars' : title}
+              </button>
+            ))}
+          </div>
           <section aria-label="App and calendar">
             <h2 className="menu-section-label">App &amp; calendar</h2>
             {rows(primary)}

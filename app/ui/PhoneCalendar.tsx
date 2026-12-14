@@ -196,7 +196,7 @@ export function PhoneDayPeek({
           <span className="phone-peek-duty">
             <span>
               {shift
-                ? shift.name + (writable ? ' · Change shift' : '')
+                ? <>{shift.name}{writable && <span className="change-duty-label"> · Change shift</span>}</>
                 : writable
                   ? 'Add a shift'
                   : 'No shift planned'}
@@ -359,6 +359,7 @@ export function PhoneCalendarToolbar({
   view,
   onView,
   hours,
+  overtime,
   onSummary,
   comparing,
   onCompare,
@@ -382,10 +383,20 @@ export function PhoneCalendarToolbar({
         aria-label={
           view === 'Week' ? 'Weekly summary and scheduled hours' : 'Monthly summary and scheduled hours'
         }
+        aria-description={overtime?.overtimeEntries
+          ? hours + ' planned hours, ' + overtime.overtimeEntries + ' overtime entries, ' +
+            Math.round(overtime.overtimeHours * 60) + ' timed overtime minutes'
+          : hours + ' planned hours'}
         onClick={onSummary}
       >
-        <ChartNoAxesColumn size={16} />
-        <span>{Number(hours || 0).toLocaleString(undefined, { maximumFractionDigits: 1 })}h</span>
+        <span><ChartNoAxesColumn size={14} />{Number(hours || 0).toLocaleString(undefined, { maximumFractionDigits: 1 })}h</span>
+        {overtime?.overtimeEntries > 0 && (
+          <small className="period-ot">
+            OT {overtime.untimedOvertime
+              ? '×' + overtime.overtimeEntries
+              : overtime.overtimeHours.toLocaleString(undefined, {maximumFractionDigits: 2}) + 'h'}
+          </small>
+        )}
       </button>
       {comparing && (
         <button type="button" className="phone-compare" aria-label="Compare rosters" onClick={onCompare}>

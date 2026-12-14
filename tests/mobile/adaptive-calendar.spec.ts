@@ -92,6 +92,7 @@ test('selected-date inspector adapts without pushing navigation away',async({pag
 
 test('overtime stays visible beside the duty even with a note first',async({page},info)=>{
  await openCalendar(page,'2027-01-05','overtime');
+ await expect(page.locator('.period-ot')).toHaveText('OT ×4');
  const fifth=page.locator('[data-roster-date="2027-01-05"]');
  await expect(fifth.locator('.ot-marker')).toHaveText('OT');
  await expect(fifth.locator('.cell-shift strong')).toHaveText('R');
@@ -127,4 +128,18 @@ test('searching OT finds timed and untimed overtime without matching ordinary no
  await page.getByRole('searchbox').fill('OT');
  await expect(page.locator('.search-results .event-row')).toHaveCount(4);
  await expect(page.locator('.search-results')).toContainText('19:00–07:00 next day');
+});
+
+test('compact duty labels fit and minute-specific OT shows both endpoints',async({page})=>{
+ await openCalendar(page,'2027-01-05','overtime');
+ await page.setViewportSize({width:390,height:844});
+ const interval=page.locator('[data-roster-date="2027-01-15"] .month-overtime');
+ await expect(interval.locator('.ot-end')).toBeVisible();
+ await expect(interval).toContainText('19:30');
+ await expect(interval.locator('.ot-end')).toHaveText('23:45');
+ await page.setViewportSize({width:320,height:670});
+ await expect(page.locator('[data-roster-date="2027-01-05"] .ot-marker')).toBeVisible();
+ await expect.poll(()=>page.locator('.month-grid .cell-shift').evaluateAll(nodes=>
+  nodes.filter(el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1).length
+ )).toBe(0);
 });

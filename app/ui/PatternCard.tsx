@@ -41,7 +41,7 @@ export default function PatternCard({
         </button>
       </div>
       <span className={'pattern-state pattern-state-' + timeline.state}>{status}</span>
-      <div className="pattern-sequence" aria-label="Repeating duty sequence">
+      <div className="pattern-sequence numbered-cycle" aria-label="Repeating duty sequence">
         {pattern.items.map((id, i) => {
           const shift = snapshot.shifts.find((x) => x.id === id);
           return shift ? (
@@ -49,11 +49,12 @@ export default function PatternCard({
               key={i}
               aria-current={timeline.state === 'active' && timeline.cycleDay === i + 1 ? 'step' : undefined}
             >
+              <small>{i + 1}</small>
               <ShiftChip shift={shift} compact />
             </span>
           ) : (
             <span key={i} aria-label="Blank day">
-              ·
+              <small>{i + 1}</small>·
             </span>
           );
         })}

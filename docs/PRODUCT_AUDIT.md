@@ -134,3 +134,9 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Tested the suggested 12-day rotation, continuation after the final saved date and the offset after a partial cycle. The suggestion requires two matching repetitions and remains editable before saving.
 - Local checks passed with 140 application tests, 12 Pages tests, 192 mobile cases, the release verifier, CalDAV, sharing, edit sync and API fixtures. Reviewed phone samples in light and dark themes and the installed and browser previews in both orientations. No physical iPhone or real roster was used.
 - The compact check command retained 440 lines of local logs and printed five result lines, plus the package command. Actual AI token usage varies by task.
+
+## 14 December 2026 · Calendar and daily screens
+
+- Reviewed January 2027 with the sample overtime roster. Month keeps saved duty colours on the shift label, uses amber for OT and separates scheduled hours from timed OT. The summary switches to an entry count when times are incomplete. Selecting a date shows the full interval, including overnight details.
+- Checked the Week rows, Today shift progress, numbered cycle, More shortcuts and quick-entry forms in both themes. Inspected sample screenshots including settings, search, sharing, account, empty, long and read-only views. Reviewed browser and installed layouts at 440 × 956 and 956 × 440 and compact layouts at 390 × 844 and 320 × 670.
+- Type checking, 140 application tests, 12 Pages checks, 196 Chromium and WebKit mobile cases, release verifier, CalDAV, API, edit sync and sharing passed. Regression cases cover OT counts, weekly hours, minute-specific endpoints and compact label fit. Physical iPhone checks remain outstanding. Only sample rosters were used.

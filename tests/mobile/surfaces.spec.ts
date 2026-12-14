@@ -42,7 +42,9 @@ test('A failed account module shows recovery instead of a blank app',async({page
 test('Week hours open the same seven-day totals instead of the full month',async({page},info)=>{
  await openSample(page);await page.getByRole('button',{name:'Week',exact:true}).click();
  const summary=page.getByRole('button',{name:'Weekly summary and scheduled hours',exact:true});
- const hours=(await summary.innerText()).replace('h','');await summary.click();
+ const hours=(await summary.locator('span').innerText()).replace('h','');
+ await expect(summary.locator('.period-ot')).toHaveText('OT 4h');
+ await summary.click();
  await expect(page.locator('.insights-period')).toHaveText('19 Oct 2026 – 25 Oct 2026');
  await expect(page.locator('.stat-grid article').filter({hasText:'Planned duty hours'}).locator('strong')).toHaveText(Number(hours).toFixed(1));
  await expect(page.locator('.insights-annotations')).toContainText('4.0 overtime hours');
