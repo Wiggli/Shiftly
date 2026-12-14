@@ -108,3 +108,9 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Expose Repeat on the phone selection bar; Copy remains in editing tools.
 - Jump to the latest planned date, suggest a cycle only when two consecutive complete cycles agree, and review before saving. Default to the end of the third calendar month from the start date.
 - Build, mobile layout, sync and release checks pending; no production roster changes made.
+
+## 14 December 2026: calendar resume after midnight
+
+- The open Calendar and Today tabs derived the date from independent one-minute timers. After returning from the background across the calendar's midnight, the old Today marker and date could stay visible until the timers ran. Update one shared clock on visibility, focus and page restoration, keeping the existing minute refresh and the calendar's configured timezone.
+- Keep the selected date being reviewed unchanged. An active overnight duty still opens its start date while the Today marker moves to the new calendar date. No settings, planned duties, permissions, backend or synced data change.
+- Reproduce with the built iPhone preview, freeze the scheduled tick while crossing Malta midnight and return through the actual date marker, Today and View day controls. Verify in portrait/landscape with the fictional empty and rotation presets. See [Document visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event) and [page restoration](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event).

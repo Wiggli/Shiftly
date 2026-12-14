@@ -1,11 +1,9 @@
 'use client';
 import UpcomingRoster from './UpcomingRoster';
-import {useState,useEffect} from 'react';
 import {MapPin} from 'lucide-react';
-import {Event,addDays,resolveShift,eventsOn,calendarDate,nextWorkingShift} from '../../lib/engine';
+import {addDays,resolveShift,eventsOn,calendarDate,nextWorkingShift,type Event,type Snapshot} from '../../lib/engine';
 import {ShiftChip,fmt} from './primitives';
-export default function TodayView({s,open}:any){
- const [instant,setInstant]=useState(Date.now());useEffect(()=>{const timer=setInterval(()=>setInstant(Date.now()),60000);return()=>clearInterval(timer);},[]);
+export default function TodayView({s,instant,open}:{s:Snapshot;instant:number;open:(date:string)=>void}){
  const today=calendarDate(instant,s.calendar.timezone),next=nextWorkingShift(s,instant),todayShift=next?.active?next.shift:resolveShift(s,today),todayDate=next?.active?next.date:today;
  const overnightDays=todayShift?.start&&todayShift.end?(todayShift.durationDays??(todayShift.end<=todayShift.start?1:0)):0;
  const todayEntries=eventsOn(s.events,today),following=next?.active?nextWorkingShift(s,next.end):next;
