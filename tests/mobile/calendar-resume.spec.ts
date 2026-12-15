@@ -59,3 +59,27 @@ test('resuming after midnight keeps the active night shift on its start date',as
  await expect(page.locator('[data-roster-date="2026-12-12"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-roster-date="2026-12-13"]')).toHaveAttribute('aria-current','date');
 });
+
+test('night entries show their date, save to the chosen day and reopen directly',async({page},info)=>{
+ await page.clock.install({time:new Date('2026-12-13T02:00:00Z')});
+ await page.goto('./?preview=demo&date=2026-12-13&layout=installed&theme=dark&roster=rotation');
+ await page.locator('.mobile-nav').getByRole('button',{name:'Today',exact:true}).click();
+ const feature=page.locator('.today-feature');
+ const current=feature.getByRole('button',{name:/Today · 13 Dec/});
+ await expect(current).toHaveAttribute('aria-pressed','true');
+ await feature.locator('.today-actions').getByText('Overtime',{exact:true}).click();
+ await expect(page.locator('.quick-form-heading')).toContainText('13 December');
+ await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ await feature.getByRole('button',{name:/Shift start · 12 Dec/}).click();
+ await capture(page,info,'night-entry-date');
+ await feature.getByText('Note',{exact:true}).click();
+ await expect(page.locator('.quick-form-heading')).toContainText('12 December');
+ await page.getByPlaceholder('Write your note…').fill('Sample night note');
+ await page.getByRole('button',{name:'Save',exact:true}).click();
+ await expect(page.locator('.daily-entries').getByText('Sample night note')).toBeVisible();
+ await current.click();
+ await expect(page.locator('.daily-entries').getByText('Sample night note')).toHaveCount(0);
+ await feature.getByRole('button',{name:/Shift start · 12 Dec/}).click();
+ await page.locator('.daily-entries').getByText('Sample night note').click();
+ await expect(page.getByRole('dialog').locator('textarea').first()).toHaveValue('Sample night note');
+});

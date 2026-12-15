@@ -37,25 +37,17 @@ export default function RosterPatternStatus({
       )}
       <p>
         {dates.size
-          ? `${dates.size} shifts were added individually. You can keep adding days, or set up your usual schedule.`
+          ? `${dates.size} shifts were added individually.`
           : writable
             ? 'Choose how you normally work and Shiftly will fill the calendar for you.'
             : 'The owner has not added a repeating schedule. Check the calendar for individual shifts.'}
       </p>
-      {dates.size > 0 && (
-        <p className="pattern-explanation">
-          A repeating schedule fills your usual shifts automatically. Individual day changes stay in place.
-        </p>
-      )}
-      {writable && (
+      {writable && !dates.size && (
         <div className="pattern-status-actions">
-          <button className={dates.size ? 'text-button' : 'quiet-button'} onClick={onCreate}>
+          <button className="quiet-button" onClick={onCreate}>
             Set up my schedule
           </button>
         </div>
-      )}
-      {writable && dates.size > 0 && (
-        <small>Choose Continue existing roster above to review the next cycle.</small>
       )}
     </article>
   );

@@ -2,6 +2,7 @@
 import { entryTime, overtimeFirst } from './entryDisplay';
 import { durationLabel } from '../../lib/entry-duration';
 import UpcomingRoster from './UpcomingRoster';
+import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import {
   addDays,
@@ -18,8 +19,10 @@ export default function TodayView({
   instant,
   open,
   onQuick,
+  onEntry,
 }: {
-  onQuick?: (kind: 'overtime' | 'leave' | 'note') => void;
+  onQuick?: (kind: 'overtime' | 'leave' | 'note', date: string) => void;
+  onEntry?: (entry: Event) => void;
   s: Snapshot;
   instant: number;
   open: (date: string) => void;
@@ -32,19 +35,37 @@ export default function TodayView({
     todayShift?.start && todayShift.end
       ? (todayShift.durationDays ?? (todayShift.end <= todayShift.start ? 1 : 0))
       : 0;
-  const todayEntries = overtimeFirst(eventsOn(s.events, today)),
-    following = next?.active ? nextWorkingShift(s, next.end) : next;
+  const following = next?.active ? nextWorkingShift(s, next.end) : next;
   const progress = next?.active
     ? Math.min(100, Math.max(0, (100 * (instant - next.start)) / (next.end - next.start)))
     : 0;
   const remaining = next?.active ? Math.ceil((next.end - instant) / 60000) : 0;
-  const upcoming = Array.from({ length: 365 }, (_, i) => addDays(today, i + 1))
-    .flatMap((date) => eventsOn(s.events, date).map((event: Event) => ({ ...event, date })))
-    .slice(0, 5);
+  const [pickedStart, setPickedStart] = useState('');
+  const entryDate = pickedStart === todayDate ? todayDate : today;
+  const entries = overtimeFirst(eventsOn(s.events, entryDate));
+  const upcoming: Array<{ entry: Event; date: string }> = [];
+  if (s.events.length) {
+    for (let i = 1; i <= 365 && upcoming.length < 5; i++) {
+      const date = addDays(today, i);
+      for (const entry of eventsOn(s.events, date)) {
+        upcoming.push({ entry, date });
+        if (upcoming.length === 5) break;
+      }
+    }
+  }
+  const openEntry = (entry: Event, date: string) =>
+    onEntry && entry.date === date ? onEntry(entry) : open(date);
   return (
     <div className="today-view">
       <div className="today-feature">
-        <span className="eyebrow">{next?.active ? 'ON SHIFT' : 'TODAY'}</span>
+        <div className="today-top">
+          <span className="eyebrow">
+            {next?.active ? 'ON SHIFT' : fmt(today, { weekday: 'long', day: 'numeric', month: 'long' })}
+          </span>
+          <button type="button" onClick={() => open(todayDate)}>
+            View day
+          </button>
+        </div>
         {todayShift ? (
           <>
             <div className="today-duty-heading">
@@ -55,9 +76,7 @@ export default function TodayView({
                   <p className="today-time">
                     {todayShift.start} → {todayShift.end}
                   </p>
-                ) : (
-                  <p>No working hours scheduled</p>
-                )}
+                ) : null}
               </div>
             </div>
             {overnightDays > 0 && todayDate === today && (
@@ -74,10 +93,7 @@ export default function TodayView({
             )}
           </>
         ) : (
-          <>
-            <h2>No shift planned today</h2>
-            <p>Check another date on the calendar.</p>
-          </>
+          <h2>No shift planned today</h2>
         )}
         {todayDate !== today ? (
           <p className="today-started">
@@ -88,47 +104,47 @@ export default function TodayView({
             at {todayShift?.end}
           </p>
         ) : (
-          <p>{fmt(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-        )}{' '}
+          next?.active && <p>{fmt(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+        )}
         {next?.active && (
           <div className="shift-progress">
             <progress value={progress} max={100} aria-label="Planned shift completed" />
             <span>{durationLabel(remaining)} left</span>
           </div>
         )}
-        {todayEntries.length > 0 && <h3 className="today-entry-heading">Today’s entries</h3>}
-        {todayEntries.map((e: Event) => (
-          <button className="event-row" key={e.id} onClick={() => open(today)}>
-            <span>{e.emoji}</span>
-            <div>
-              <strong>{e.title === 'Daily note' ? e.cellLabel || e.notes || e.title : e.title}</strong>
-              <small>
-                {entryTime(e) || 'All day'}
-                {e.private ? ' · Private' : ''}
-              </small>
-            </div>
-          </button>
-        ))}
-        <button className="primary" onClick={() => open(todayDate)}>
-          View day
-        </button>
         {onQuick && (
-          <div className="today-actions" role="group" aria-label="Add to today">
-            <button onClick={() => onQuick('overtime')}>Overtime</button>
-            <button onClick={() => onQuick('leave')}>Leave</button>
-            <button onClick={() => onQuick('note')}>Note</button>
+          <div className="today-entry-tools">
+            {todayDate !== today && (
+              <div className="night-dates" role="group" aria-label="Date for new entries">
+                <span>Add to</span>
+                <button
+                  type="button"
+                  aria-pressed={entryDate === todayDate}
+                  onClick={() => setPickedStart(todayDate)}
+                >
+                  Shift start · {fmt(todayDate, { day: 'numeric', month: 'short' })}
+                </button>
+                <button type="button" aria-pressed={entryDate === today} onClick={() => setPickedStart('')}>
+                  Today · {fmt(today, { day: 'numeric', month: 'short' })}
+                </button>
+              </div>
+            )}
+            <div className="today-actions" role="group" aria-label={'Add to ' + fmt(entryDate)}>
+              <button onClick={() => onQuick('overtime', entryDate)}>Overtime</button>
+              <button onClick={() => onQuick('leave', entryDate)}>Leave</button>
+              <button onClick={() => onQuick('note', entryDate)}>Note</button>
+            </div>
           </div>
         )}
       </div>
       <div className="today-side">
-        <UpcomingRoster s={s} today={today} onOpen={open} />
         <article>
           <span className="eyebrow">NEXT WORKING SHIFT</span>
           {following ? (
             <button className="event-row" onClick={() => open(following.date)}>
               <ShiftChip shift={following.shift} />
               <div>
-                <strong>{fmt(following.date)}</strong>
+                <strong>{fmt(following.date, { weekday: 'short', day: 'numeric', month: 'long' })}</strong>
                 <small>{following.shift?.start + ' → ' + following.shift?.end}</small>
               </div>
             </button>
@@ -136,16 +152,36 @@ export default function TodayView({
             <p>No upcoming working shift scheduled.</p>
           )}
         </article>
-        {upcoming.length > 0 && (
-          <article>
-            <span className="eyebrow">UPCOMING ENTRIES</span>
-            {upcoming.map((e: Event) => (
-              <button className="event-row" key={e.id + '-' + e.date} onClick={() => open(e.date)}>
+        {entries.length > 0 && (
+          <article className="daily-entries">
+            <h3 className="eyebrow">
+              {entryDate === today ? 'Today’s entries' : 'Shift start · ' + fmt(entryDate)}
+            </h3>
+            {entries.map((e: Event) => (
+              <button className="event-row" key={e.id} onClick={() => openEntry(e, entryDate)}>
                 <span>{e.emoji}</span>
                 <div>
                   <strong>{e.title === 'Daily note' ? e.cellLabel || e.notes || e.title : e.title}</strong>
                   <small>
-                    {fmt(e.date)} · {entryTime(e) || 'All day'}
+                    {entryTime(e) || 'All day'}
+                    {e.private ? ' · Private' : ''}
+                  </small>
+                </div>
+              </button>
+            ))}
+          </article>
+        )}
+        <UpcomingRoster s={s} today={today} onOpen={open} />
+        {upcoming.length > 0 && (
+          <article>
+            <span className="eyebrow">UPCOMING ENTRIES</span>
+            {upcoming.map(({ entry: e, date }) => (
+              <button className="event-row" key={e.id + '-' + date} onClick={() => openEntry(e, date)}>
+                <span>{e.emoji}</span>
+                <div>
+                  <strong>{e.title === 'Daily note' ? e.cellLabel || e.notes || e.title : e.title}</strong>
+                  <small>
+                    {fmt(date)} · {entryTime(e) || 'All day'}
                   </small>
                 </div>
               </button>

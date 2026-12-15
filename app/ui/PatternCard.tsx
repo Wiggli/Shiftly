@@ -9,7 +9,6 @@ export default function PatternCard({
   writable,
   onEdit,
   onDuplicate,
-  onContinue,
   onRemove,
 }: {
   pattern: Pattern;
@@ -18,7 +17,6 @@ export default function PatternCard({
   writable: boolean;
   onEdit: () => void;
   onDuplicate: () => void;
-  onContinue?: () => void;
   onRemove: () => void;
 }) {
   const timeline = patternTimeline(pattern, date, snapshot.patterns);
@@ -83,14 +81,6 @@ export default function PatternCard({
           )}
         </p>
       )}
-      {writable &&
-        onContinue &&
-        timeline.last &&
-        !snapshot.patterns.some((other) => other.id !== pattern.id && other.start > pattern.start) && (
-          <button className="quiet-button full" onClick={onContinue}>
-            Continue after {fmt(timeline.last, { day: 'numeric', month: 'short', year: 'numeric' })}
-          </button>
-        )}
       {writable && (
         <section className="disclosure pattern-extra">
           <p className="hint">

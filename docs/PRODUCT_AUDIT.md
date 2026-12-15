@@ -162,3 +162,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - More groups actions by task with jump links, search terms and plain explanations. Settings, day actions, shift editing, reports, file tools, sharing and pattern cards expose previously collapsed controls. Destructive confirmations and private credentials remain protected.
 - Opened all 30 directory destinations on a sample roster. Verified detected and saved rotation previews, copy and undo, read-only screens, and reviewed light and dark screenshots plus installed and browser previews in both orientations. No real roster changes or physical iPhone testing.
 - Local type check, build, 141 application tests, 12 Pages tests, 228 mobile checks, CalDAV, edit sync, sharing, API and standalone release checks passed.
+
+## 15 December 2026 | Night shift usability
+
+- Today shows the active duty and next working shift before the weekly overview. Open individual entries directly and add a calendar event without the intermediate menu. Recurring occurrences retain date navigation.
+- During a shift crossing midnight, quick entries default to today's date with a visible choice of shift start or today. Checked that a private sample note saved at 03:00 appears only under the chosen date and opens in the editor.
+- Reduced repeated setup and continuation controls on Schedule and replaced the seven directory jump buttons with a single selector. Preserved assignment, leave, overtime, permissions and schedule calculations.
+- Inspected the installed and browser previews, saved samples, both orientations and themes. Passed type checking, build, 141 application, 12 Pages and 232 mobile tests, CalDAV, sharing, edit sync, API and standalone release checks. No physical device or real roster changes.

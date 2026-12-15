@@ -186,24 +186,47 @@ export default function MoreView({
     .filter(([title, description]) => matchesTool(query, title, description));
   return (
     <div className="grouped-menu simple-options">
-      <div className="search-input">
-        <Search size={18} />
-        <input
-          aria-label="Find a tool or setting"
-          type="search"
-          placeholder="Find a tool or setting"
-          value={filter}
-          onChange={(event) => setFilter(event.target.value)}
-        />
-        {filter && (
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Clear filter"
-            onClick={() => setFilter('')}
+      <div className="tool-finder">
+        <div className="search-input">
+          <Search size={18} />
+          <input
+            aria-label="Find a tool or setting"
+            type="search"
+            placeholder="Find a tool or setting"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+          />
+          {filter && (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Clear filter"
+              onClick={() => setFilter('')}
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+        {!query && (
+          <select
+            aria-label="Jump to tools"
+            value=""
+            onChange={(event) => {
+              if (!event.target.value) return;
+              const heading = document.getElementById(event.target.value);
+              heading?.focus({ preventScroll: true });
+              heading?.scrollIntoView({ block: 'start' });
+            }}
           >
-            <X size={18} />
-          </button>
+            <option value="" disabled>
+              Jump to
+            </option>
+            {groups.map(([label], i) => (
+              <option key={label} value={'tools-' + i}>
+                {label}
+              </option>
+            ))}
+          </select>
         )}
       </div>
       {query ? (
@@ -214,21 +237,6 @@ export default function MoreView({
         )
       ) : (
         <>
-          <nav className="tool-jumps" aria-label="Jump to tools">
-            {groups.map(([label], i) => (
-              <button
-                key={label}
-                aria-label={'Jump to ' + label}
-                onClick={() => {
-                  const heading = document.getElementById('tools-' + i);
-                  heading?.focus({ preventScroll: true });
-                  heading?.scrollIntoView({ block: 'start' });
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
           {groups.map(([label, items], i) => (
             <section key={label} aria-labelledby={'tools-' + i}>
               <h2 tabIndex={-1} id={'tools-' + i} className="menu-section-label">

@@ -173,7 +173,7 @@ test('More exposes the full directory and opens the detected rotation', async ({
   ]) {
     await expect(directory.getByText(name, { exact: true })).toBeVisible();
   }
-  await button(page, 'Jump to Files & history').click();
+  await page.getByLabel('Jump to tools').selectOption({label:'Files & history'});
   await expect(directory.getByText('Backup & files', { exact: true })).toBeInViewport();
   await page.getByLabel('Find a tool or setting').fill('continue shift pattern');
   await directory.getByText('Continue existing roster').click();

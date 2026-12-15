@@ -311,8 +311,6 @@
 .app-shell .schedule-actions {margin-bottom:16px}
 .app-shell .simple-options .menu-copy {min-width:0;overflow-wrap:anywhere}
 .app-shell .simple-options .menu-copy small {white-space:normal;display:block;overflow:visible;line-height:1.35}
-.tool-jumps {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tool-jumps button {color:var(--planner-blue);background:var(--planner-wash);border-radius:11px;padding:8px 11px;font-size:14px;font-weight:600;min-height:40px}
 .simple-options .menu-section-label {scroll-margin-top:12px}
 .calendar-screen .phone-edit-bar:has(.range-repeat) {gap:2px}
 .calendar-screen .phone-edit-bar:has(.range-repeat)>button {min-width:36px;padding-inline:5px}
@@ -320,3 +318,18 @@
   .calendar-screen .phone-edit-bar:has(.range-repeat) .phone-edit-done svg {display:none}
   .calendar-screen .phone-edit-bar:has(.range-repeat)>strong small {font-size:10px}
 }
+
+.app-shell .today-view .today-feature {padding:14px 18px 18px;gap:10px}
+:root[data-theme=dark] .app-shell .today-view .today-feature {background:#12233e;box-shadow:none;border:1px solid #263d5a}
+.app-shell .today-feature .today-duty-heading {margin-block:0}
+.today-top,.night-dates {width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.today-top button,.night-dates button {color:white;min-height:44px;font-size:14px;font-weight:600}
+.today-top button {text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+.today-entry-tools {width:100%}
+.night-dates {font-size:13px;color:#dfecff}
+.night-dates button {flex:1;background:#ffffff12;border-radius:10px;padding:4px}
+.night-dates button[aria-pressed=true] {background:#dfecff;color:#12233e}
+.app-shell .today-feature .today-actions {margin-top:6px}
+.tool-finder {display:flex;align-items:center;gap:8px}
+.tool-finder .search-input {flex:1;min-width:0;margin:0}
+.tool-finder select {width:106px;min-height:44px;font-size:16px}
