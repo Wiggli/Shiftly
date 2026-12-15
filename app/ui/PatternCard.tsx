@@ -92,8 +92,7 @@ export default function PatternCard({
           </button>
         )}
       {writable && (
-        <details className="disclosure pattern-extra">
-          <summary>More options</summary>
+        <section className="disclosure pattern-extra">
           <p className="hint">
             Use Edit to change the sequence or set an end date. Your individual duty changes stay in place.
           </p>
@@ -105,7 +104,7 @@ export default function PatternCard({
               Stop repeating
             </button>
           )}
-        </details>
+        </section>
       )}
     </article>
   );

@@ -2,7 +2,14 @@
 import { matchesTool } from './toolSearch';
 import { useState } from 'react';
 import {
-  CalendarRange,
+  Paintbrush,
+  CalendarPlus,
+  FileText,
+  ArrowLeftRight,
+  User,
+  Watch,
+  NotebookPen,
+  CalendarOff,
   SlidersHorizontal,
   Layers,
   X,
@@ -11,23 +18,21 @@ import {
   Settings,
   Users,
   Download,
-  ChevronRight,
   CalendarDays,
   BookOpen,
   RefreshCw,
   Info,
   Clock,
 } from 'lucide-react';
-type MenuTool = readonly [
-  title: string,
-  description: string,
-  icon: typeof CalendarDays,
-  action: () => void,
-  tone: 'gray' | 'blue' | 'purple' | 'green' | 'orange',
-];
+import { ToolRows, type MenuTool } from './ScheduleTools';
 
 export default function MoreView({
+  plan = [],
+  onPaint,
+  onQuick,
+  onEvent,
   onRange,
+  date,
   onPage,
   onModal,
   onSettings,
@@ -81,26 +86,104 @@ export default function MoreView({
     ['Shift types', 'Create, edit and restore shifts', Layers, () => settings('shifts'), 'orange'],
     ['Schedule spaces', 'Calendars and time zones', CalendarDays, () => settings('calendars'), 'blue'],
   ] as const;
-  const copy = ['Copy dates', 'Repeat a range of shifts', CalendarRange, onRange, 'blue'] as const;
-  const results = [...shortcuts, ...primary, ...extra, ...(onRange ? [copy] : [])].filter(
-    ([title, description]) => matchesTool(query, title, description)
-  );
-  const rows = (items: readonly MenuTool[]) => (
-    <div className="more-menu">
-      {items.map(([title, description, Icon, action, tone]) => (
-        <button key={title} className="more-row" onClick={action}>
-          <span className={'menu-icon tone-' + tone}>
-            <Icon size={21} />
-          </span>
-          <span className="menu-copy">
-            <strong>{title}</strong>
-            <small>{description}</small>
-          </span>
-          <ChevronRight size={18} />
-        </button>
-      ))}
-    </div>
-  );
+  const groups: [string, readonly MenuTool[]][] = [
+    ['Plan shifts', [...plan, primary[0]]],
+    [
+      'Calendar views & hours',
+      [
+        [
+          'Search calendar',
+          'Find shifts, overtime, leave and notes by date or word',
+          Search,
+          () => onModal('search'),
+          'blue',
+        ],
+        [
+          'Calendar views',
+          'Choose Month, Week, Agenda or Year',
+          CalendarDays,
+          () => onModal('views'),
+          'purple',
+        ],
+        [
+          'Compare schedules',
+          'Choose whose shifts to see side by side',
+          ArrowLeftRight,
+          () => onModal('compare'),
+          'orange',
+        ],
+        extra[0],
+      ],
+    ],
+    ...(onQuick
+      ? [
+          [
+            'Edit shifts',
+            [
+              ['Change a shift', 'Choose or create a duty for ' + date, Layers, () => onModal('day'), 'blue'],
+              ['Paint shifts', 'Pick a shift and tap dates to assign it', Paintbrush, onPaint, 'purple'],
+              [
+                'Move or clear shifts',
+                'Select dates, then tap Tools to cut, clear or fill them',
+                CalendarDays,
+                onRange,
+                'orange',
+              ],
+              [
+                'Overtime',
+                'Add extra hours on ' + date + ' and keep your shift',
+                Watch,
+                () => onQuick('overtime'),
+                'blue',
+              ],
+              [
+                'Leave',
+                'Record time off on ' + date + ' and keep your shift',
+                CalendarOff,
+                () => onQuick('leave'),
+                'green',
+              ],
+              ['Note', 'Add a reminder for ' + date, NotebookPen, () => onQuick('note'), 'orange'],
+              [
+                'Appointment or event',
+                'Set times, repeats, colour and privacy',
+                CalendarPlus,
+                onEvent,
+                'purple',
+              ],
+            ],
+          ] as [string, MenuTool[]],
+        ]
+      : []),
+    [
+      'Schedules & access',
+      [
+        extra[1],
+        primary[2],
+        shortcuts[2],
+        ['Account', 'Profile, sign-in and sync status', User, () => onModal('account'), 'blue'],
+      ],
+    ],
+    ['Settings & sync', [primary[1], shortcuts[0], shortcuts[1], primary[3]]],
+    [
+      'Files & history',
+      [
+        [
+          'Calendar tools',
+          'Jump to a date, print, export or import calendar files',
+          FileText,
+          () => onModal('options'),
+          'blue',
+        ],
+        extra[2],
+        extra[3],
+      ],
+    ],
+    ['Help & updates', [primary[4], extra[4], extra[5]]],
+  ];
+  const results = groups
+    .flatMap(([, items]) => items)
+    .filter(([title, description]) => matchesTool(query, title, description));
   return (
     <div className="grouped-menu simple-options">
       <div className="search-input">
@@ -125,24 +208,35 @@ export default function MoreView({
       </div>
       {query ? (
         results.length ? (
-          rows(results)
+          <ToolRows items={results} />
         ) : (
           <p role="status">No tools found. Try “sync” or “hours”.</p>
         )
       ) : (
         <>
-          <section aria-label="Schedule tools">
-            <h2 className="menu-section-label">Schedule</h2>
-            {rows([primary[0], extra[0], extra[1]])}
-          </section>
-          <section aria-label="Preferences and access">
-            <h2 className="menu-section-label">Preferences &amp; access</h2>
-            {rows([primary[1], primary[2], primary[3], primary[4]])}
-          </section>
-          <details className="disclosure">
-            <summary>Backup, history &amp; guides</summary>
-            {rows(extra.slice(2))}
-          </details>
+          <nav className="tool-jumps" aria-label="Jump to tools">
+            {groups.map(([label], i) => (
+              <button
+                key={label}
+                aria-label={'Jump to ' + label}
+                onClick={() => {
+                  const heading = document.getElementById('tools-' + i);
+                  heading?.focus({ preventScroll: true });
+                  heading?.scrollIntoView({ block: 'start' });
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+          {groups.map(([label, items], i) => (
+            <section key={label} aria-labelledby={'tools-' + i}>
+              <h2 tabIndex={-1} id={'tools-' + i} className="menu-section-label">
+                {label}
+              </h2>
+              <ToolRows items={items} />
+            </section>
+          ))}
         </>
       )}
     </div>

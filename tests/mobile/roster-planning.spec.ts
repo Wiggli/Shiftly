@@ -130,7 +130,7 @@ test('common tasks are reachable from Today and a settings search', async ({ pag
   await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
 });
 
-test('range crosses a month and fills three empty cycles with one undo', async ({page}) => {
+test('range crosses a month and fills three empty cycles with one undo', async ({ page }) => {
   await open(page);
   await button(page, 'Schedule').click();
   await button(page, 'Copy dates from calendar').click();
@@ -143,13 +143,64 @@ test('range crosses a month and fills three empty cycles with one undo', async (
   await page.getByLabel('First destination date').fill('2027-05-01');
   await page.getByLabel('Number of copies').fill('3');
   await button(page, 'Paste 12 dates').click();
-  for (const date of ['01','05','09']) {
+  for (const date of ['01', '05', '09']) {
     await expect(day(page, '2027-05-' + date).locator('.cell-shift strong')).toHaveText(source);
   }
   await expect(day(page, '2027-05-12').locator('.cell-shift')).toHaveCount(1);
   await expect(day(page, '2027-05-13').locator('.cell-shift')).toHaveCount(0);
   await page.locator('.phone-edit-bar').getByLabel('Undo').click();
-  for (const date of ['01','05','09','12']) {
+  for (const date of ['01', '05', '09', '12']) {
     await expect(day(page, '2027-05-' + date).locator('.cell-shift')).toHaveCount(0);
   }
+});
+
+test('More exposes the full directory and opens the detected rotation', async ({ page }) => {
+  await open(page);
+  await button(page, 'More').click();
+  const directory = page.locator('.grouped-menu');
+  for (const name of [
+    'Continue existing roster',
+    'Copy dates from calendar',
+    'Build a pattern',
+    'Change history',
+    'Backup & files',
+    'Appearance',
+    'Overtime',
+    'Compare schedules',
+    'Paint shifts',
+    'Calendar tools',
+    'Account',
+  ]) {
+    await expect(directory.getByText(name, { exact: true })).toBeVisible();
+  }
+  await button(page, 'Jump to Files & history').click();
+  await expect(directory.getByText('Backup & files', { exact: true })).toBeInViewport();
+  await page.getByLabel('Find a tool or setting').fill('continue shift pattern');
+  await directory.getByText('Continue existing roster').click();
+  await expect(page.locator('.cycle-strip>div')).toHaveCount(12);
+});
+
+test('Repeat previews selected shifts without opening the editing menu', async ({ page }) => {
+  await open(page);
+  await button(page, 'Edit').click();
+  await day(page, '2027-01-05').click();
+  await day(page, '2027-01-16').click();
+  await page.locator('.phone-edit-bar').getByText('Repeat', { exact: true }).click();
+  await expect(page.getByLabel('Start date (day 1)')).toHaveValue('2027-01-17');
+});
+
+test('saved pattern continuation starts immediately after the final cycle', async ({ page }) => {
+  await open(page, 'overtime');
+  await button(page, 'Add').click();
+  await button(page, 'Continue shift pattern').click();
+  await expect(page.getByLabel('Start date (day 1)')).toHaveValue('2030-04-12');
+});
+
+test('viewers see navigation without write shortcuts', async ({ page }) => {
+  await open(page, 'viewer', 'dark');
+  await button(page, 'More').click();
+  await expect(page.locator('.grouped-menu').getByText('Calendar views', { exact: true })).toBeVisible();
+  await expect(
+    page.locator('.more-row').filter({ hasText: /Copy dates|Continue existing|Paint shifts|Build a pattern/ })
+  ).toHaveCount(0);
 });

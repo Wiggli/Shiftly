@@ -155,3 +155,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Simplified Add, Today, Schedule, More, Settings and the introductory guide. Search recognises common tasks and opens the corresponding tool, including Appearance for “dark mode”.
 - Checked sample data only, including a 12-day selection copied three times from 1 May to 5 June 2027 and undone. Reviewed installed and browser previews, both orientations, light and dark screens and saved mobile samples. No physical iPhone test.
 - Type checking, build, 141 application tests, 12 Pages tests and 212 mobile tests passed locally. CalDAV, sharing, edit sync, API and standalone release checks also passed.
+
+## 15 December 2026 | Finding and understanding tools
+
+- Schedule, Add and More share labelled actions for copying dates, continuing individual shifts or a saved rotation, building patterns and reusing a sequence. Calendar selection now exposes Repeat beside Copy. Tools replaces the editing ellipsis.
+- More groups actions by task with jump links, search terms and plain explanations. Settings, day actions, shift editing, reports, file tools, sharing and pattern cards expose previously collapsed controls. Destructive confirmations and private credentials remain protected.
+- Opened all 30 directory destinations on a sample roster. Verified detected and saved rotation previews, copy and undo, read-only screens, and reviewed light and dark screenshots plus installed and browser previews in both orientations. No real roster changes or physical iPhone testing.
+- Local type check, build, 141 application tests, 12 Pages tests, 228 mobile checks, CalDAV, edit sync, sharing, API and standalone release checks passed.

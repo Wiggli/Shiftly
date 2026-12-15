@@ -34,7 +34,7 @@ for(const layout of ['installed','browser']){
    await info.attach(tab.toLowerCase(),{body:await page.screenshot(),contentType:'image/png'});
   }
   await expect(page.getByRole('heading',{name:'Your shifts are on the calendar',exact:true})).toBeVisible();
-  await page.locator('summary').filter({hasText:'Use a preset pattern'}).click();
+  await expect(page.getByRole('heading',{name:'Use a preset pattern'})).toBeVisible();
   const last=page.locator('.templates>button').last();
   await page.locator('.content').evaluate(el=>{el.scrollTop=el.scrollHeight;});
   await expect(last).toBeVisible();

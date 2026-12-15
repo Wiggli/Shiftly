@@ -7,12 +7,10 @@ export default function RosterPatternStatus({
   snapshot,
   writable,
   onCreate,
-  onUseDates,
 }: {
   snapshot: Snapshot;
   writable: boolean;
   onCreate: () => void;
-  onUseDates: () => void;
 }) {
   const known = new Set(snapshot.shifts.map((shift) => shift.id));
   const dates = new Set(
@@ -51,18 +49,13 @@ export default function RosterPatternStatus({
       )}
       {writable && (
         <div className="pattern-status-actions">
-          {dates.size > 0 && (
-            <button className="primary" onClick={onUseDates}>
-              Continue existing roster
-            </button>
-          )}
           <button className={dates.size ? 'text-button' : 'quiet-button'} onClick={onCreate}>
             Set up my schedule
           </button>
         </div>
       )}
       {writable && dates.size > 0 && (
-        <small>Review your last cycle and check the next dates before saving.</small>
+        <small>Choose Continue existing roster above to review the next cycle.</small>
       )}
     </article>
   );

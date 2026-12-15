@@ -65,7 +65,7 @@ test('Linked patterns show cycle status, preserve manual duties and explain an e
  await expect(page.locator('.pattern-state')).toHaveText('Active today');
  await expect(page.locator('.pattern-cycle-position')).toContainText('Next cycle');
  await inspectSurface(page,info,'pattern-status');
- await page.getByRole('button',{name:'Edit schedule',exact:true}).click();await page.getByRole('dialog',{name:'Change my schedule'}).getByText('More options',{exact:true}).click();await page.getByRole('button',{name:'Edit the original schedule',exact:true}).click();await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:'Edit schedule',exact:true}).click();await page.getByRole('dialog',{name:'Change my schedule'}).getByText('Edit earlier shifts',{exact:true}).click();await page.getByRole('button',{name:'Edit the original schedule',exact:true}).click();await page.getByRole('button',{name:'Continue',exact:true}).click();
  await page.getByLabel('Repeat',{exact:true}).selectOption('until');await page.getByLabel('End date',{exact:true}).fill('2026-10-19');
  await page.getByRole('button',{name:'Save schedule',exact:true}).click();
  await expect(page.locator('.pattern-state')).toHaveText('Finished');await expect(page.locator('.toast')).toHaveText('Schedule updated');await inspectSurface(page,info,'pattern-finished');
@@ -190,13 +190,13 @@ test('pattern builder, event editor, shift editor and onboarding work through co
  await page.getByRole('button',{name:'Continue',exact:true}).click();
  await inspectSurface(page,info,'pattern-dates');await page.getByRole('button',{name:'Show my shifts',exact:true}).click();
  await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('.toast')).toContainText('Your schedule is ready');
- await openSample(page);await page.getByRole('button',{name:'Add overtime',exact:true}).click();await page.getByRole('button',{name:'More options',exact:true}).click();
- await inspectSurface(page,info,'event-editor');await page.locator('summary').filter({hasText:'More options · privacy'}).click();await inspectSurface(page,info,'event-options');
+ await openSample(page);await page.getByRole('button',{name:'Add overtime',exact:true}).click();await page.getByRole('button',{name:'Privacy, repeats and appearance',exact:true}).click();
+ await inspectSurface(page,info,'event-editor');await expect(page.locator('details[open] > summary').filter({hasText:'Privacy, repeats'})).toBeVisible();await inspectSurface(page,info,'event-options');
  await openSample(page);await more(page);await page.getByRole('button',{name:'Settings Appearance and shift types'}).click();
  await page.getByRole('button',{name:'Shift types Create, edit and restore shifts'}).click();await page.getByRole('button',{name:/Create (?:a )?shift/}).click();
  await page.getByLabel('Shift name',{exact:true}).fill('Sample recovery shift');await inspectSurface(page,info,'shift-editor');
  await page.getByRole('button',{name:'Save shift',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
- await openSample(page);await more(page);await page.getByText('Backup, history & guides',{exact:true}).click();await page.getByRole('button',{name:'Getting started Learn the basics'}).click();
+ await openSample(page);await more(page);await expect(page.getByRole('heading',{name:'Help & updates'})).toBeVisible();await page.getByRole('button',{name:'Getting started Learn the basics'}).click();
  for(let step=1;step<=4;step++){await inspectSurface(page,info,'guide-'+step);if(step<4)await page.getByRole('button',{name:'Continue',exact:true}).click();}
  await page.getByRole('button',{name:'Open my calendar',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
 });
@@ -223,7 +223,7 @@ test('Agenda, Year and edit tools remain usable from the calendar menu',async({p
  await expect(page.getByRole('dialog')).toContainText('Copy');
  await openSample(page);await page.getByRole('button',{name:'Calendar menu',exact:true}).click();
  await page.getByRole('button',{name:'Calendar tools & files',exact:true}).click();
- await page.locator('summary').filter({hasText:'Export or print calendar'}).click();await inspectSurface(page,info,'calendar-files');
+ await expect(page.locator('details[open] > summary').filter({hasText:'Export or print calendar'})).toBeVisible();await inspectSurface(page,info,'calendar-files');
 });
 
 test('creating a separate sample roster supports a Together comparison',async({page},info)=>{

@@ -306,3 +306,17 @@
 }
 .app-shell .today-feature .today-actions {width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .app-shell .today-feature .today-actions button {width:100%;padding-inline:3px}
+
+/* The same labelled actions appear on Schedule, Add and More. */
+.app-shell .schedule-actions {margin-bottom:16px}
+.app-shell .simple-options .menu-copy {min-width:0;overflow-wrap:anywhere}
+.app-shell .simple-options .menu-copy small {white-space:normal;display:block;overflow:visible;line-height:1.35}
+.tool-jumps {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tool-jumps button {color:var(--planner-blue);background:var(--planner-wash);border-radius:11px;padding:8px 11px;font-size:14px;font-weight:600;min-height:40px}
+.simple-options .menu-section-label {scroll-margin-top:12px}
+.calendar-screen .phone-edit-bar:has(.range-repeat) {gap:2px}
+.calendar-screen .phone-edit-bar:has(.range-repeat)>button {min-width:36px;padding-inline:5px}
+@media (max-width:400px) {
+  .calendar-screen .phone-edit-bar:has(.range-repeat) .phone-edit-done svg {display:none}
+  .calendar-screen .phone-edit-bar:has(.range-repeat)>strong small {font-size:10px}
+}

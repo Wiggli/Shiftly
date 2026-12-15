@@ -95,7 +95,7 @@ export default function Insights({
         </span>
       </p>
       {rows.length > 0 && (
-        <details className="disclosure overtime-breakdown">
+        <details open className="disclosure overtime-breakdown">
           <summary>Overtime by date</summary>
           {rows.map(({ date, event, hours }) => (
             <div key={date + event.id}>
@@ -159,7 +159,7 @@ export default function Insights({
           </div>
         </article>
       </div>
-      <details className="disclosure">
+      <details open className="disclosure">
         <summary>Optional pay estimate</summary>
         <article className="insight-panel pay-panel">
           <div>

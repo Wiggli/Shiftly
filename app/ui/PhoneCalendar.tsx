@@ -269,6 +269,7 @@ export function PhoneEditBar({
   shifts,
   clipboard,
   onCopy,
+  onRepeat,
   range,
   onPaste,
   onMore,
@@ -330,8 +331,9 @@ export function PhoneEditBar({
               </button>
             )
           )}
+          {multi && dates.length > 0 && <button className="range-repeat" type="button" onClick={onRepeat}>Repeat</button>}
           <button type="button" aria-label="More editing tools" onClick={onMore}>
-            <MoreHorizontal size={20} />
+            Tools
           </button>
         </>
       )}

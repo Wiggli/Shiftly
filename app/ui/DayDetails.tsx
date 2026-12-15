@@ -139,8 +139,7 @@ export default function DayDetails({
       )}
 
       {writable && (
-        <details className="disclosure">
-          <summary>More options</summary>
+        <section className="disclosure"><h3>Copy or repeat shifts</h3>
           {onRotation && (
             <button className="settings-link" onClick={onRotation}>
               <Layers size={16} />
@@ -158,7 +157,7 @@ export default function DayDetails({
               Paste shift
             </button>
           </div>
-        </details>
+        </section>
       )}
     </>
   );

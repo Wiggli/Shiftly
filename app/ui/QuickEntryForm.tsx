@@ -137,7 +137,7 @@ export default function QuickEntryForm({
         </Field>
         <p className="quick-privacy">Only you can see this entry.</p>
         <button type="button" className="text-button" onClick={onMore}>
-          More options
+          Privacy, repeats and appearance
         </button>
       </fieldset>
       {error && (

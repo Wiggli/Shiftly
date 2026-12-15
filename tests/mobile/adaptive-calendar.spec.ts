@@ -120,7 +120,8 @@ test('More filters tools and restores them on clear',async({page})=>{
  await expect(page.locator('.more-row')).toHaveCount(1);
  await expect(page.locator('.more-row')).toContainText('Calendar sync');
  await page.getByLabel('Clear filter').click();
- await expect(page.locator('.more-row').first()).toContainText('My schedule');
+ await expect(page.locator('.more-row').first()).toContainText('Copy dates from calendar');
+ await expect(page.locator('.more-row').getByText('My schedule',{exact:true})).toBeVisible();
 });
 
 test('searching OT finds timed and untimed overtime without matching ordinary notes',async({page})=>{

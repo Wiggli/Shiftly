@@ -40,7 +40,7 @@ test('Sequence tools and custom shifts are reusable without a separate roster se
 test('Stopping a repeating schedule preserves historical shifts',async({page},info)=>{
  await empty(page);await page.getByRole('button',{name:'Set up my schedule',exact:true}).first().click();await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Start date',{exact:true}).fill('2026-10-01');await page.getByRole('button',{name:'Show my shifts',exact:true}).click();
  const old=await page.locator('[data-roster-date="2026-10-20"]').getAttribute('aria-label');
- await page.locator('.mobile-nav').getByRole('button',{name:'Schedule',exact:true}).click();await page.locator('.pattern-card summary').click();
+ await page.locator('.mobile-nav').getByRole('button',{name:'Schedule',exact:true}).click();await expect(page.locator('.pattern-card').getByText('Stop repeating',{exact:true})).toBeVisible();
  page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:'Stop repeating',exact:true}).click();await page.locator('.mobile-nav').getByRole('button',{name:'Calendar',exact:true}).click();
  await expect(page.locator('[data-roster-date="2026-10-20"]')).toHaveAttribute('aria-label',old!);await expect(page.locator('[data-roster-date="2026-10-23"]')).not.toHaveAttribute('aria-label',/Day|Night|Off/);
  await info.attach('history-preserved',{body:await page.screenshot(),contentType:'image/png'});

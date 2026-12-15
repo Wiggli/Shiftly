@@ -134,8 +134,8 @@ export default function EventEditor({
               These notes are private to their author. You can change the rest of the shared entry.
             </p>
           )}
-          <details className="disclosure">
-            <summary>More options · privacy, repeats &amp; appearance</summary>
+          <details open className="disclosure">
+            <summary>Privacy, repeats &amp; appearance</summary>
             <EmojiInput
               label="Emoji marker"
               value={event.emoji}
