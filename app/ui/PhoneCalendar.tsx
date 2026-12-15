@@ -11,7 +11,8 @@ import {
   MoreHorizontal,
   Paintbrush,
   Pencil,
-  Layers,
+  CalendarRange,
+  CheckSquare,
   Check,
   ClipboardPaste,
   Undo2,
@@ -20,7 +21,6 @@ import {
   Heart,
   Plus,
 } from 'lucide-react';
-import { dayNumber } from '../../lib/engine';
 import type { Event, Shift } from '../../lib/engine';
 import { fmt, ShiftChip, Sheet } from './primitives';
 import { AccountAvatar } from './AccountPanel';
@@ -198,11 +198,16 @@ export function PhoneDayPeek({
           <strong>{fmt(date, { weekday: 'short', day: 'numeric', month: 'short' })}</strong>
           <span className="phone-peek-duty">
             <span>
-              {shift
-                ? <>{shift.name}{writable && <span className="change-duty-label"> · Change shift</span>}</>
-                : writable
-                  ? 'Add a shift'
-                  : 'No shift planned'}
+              {shift ? (
+                <>
+                  {shift.name}
+                  {writable && <span className="change-duty-label"> · Change shift</span>}
+                </>
+              ) : writable ? (
+                'Add a shift'
+              ) : (
+                'No shift planned'
+              )}
             </span>
             <ChevronDown size={13} />
           </span>
@@ -210,13 +215,16 @@ export function PhoneDayPeek({
         {writable && (
           <div className="phone-peek-actions">
             <button type="button" aria-label="Add overtime" onClick={() => onQuick('overtime')}>
-              <Timer size={17} />OT
+              <Timer size={17} />
+              OT
             </button>
             <button type="button" aria-label="Add leave" onClick={() => onQuick('leave')}>
-              <Leaf size={17} />Leave
+              <Leaf size={17} />
+              Leave
             </button>
             <button type="button" aria-label="Add note" onClick={() => onQuick('note')}>
-              <StickyNote size={17} />Note
+              <StickyNote size={17} />
+              Note
             </button>
           </div>
         )}
@@ -235,20 +243,20 @@ export function PhoneDayPeek({
     </section>
   );
 }
-export function PhoneCalendarDock({ writable, editMode, paint, onPaint, onEdit, onShifts }: any) {
+export function PhoneCalendarDock({ writable, paint, range, multi, onSelect, onPaint }: any) {
   return (
-    <nav className="phone-calendar-dock" aria-label="Calendar actions">
-      <button type="button" disabled={!writable} aria-pressed={editMode && !!paint} onClick={onPaint}>
-        <Paintbrush size={20} />
-        <span>Paint</span>
+    <nav className="phone-calendar-dock" aria-label="Selection mode">
+      <button disabled={!writable} aria-pressed={multi && range} onClick={() => onSelect(true)}>
+        <CalendarRange size={18} />
+        Range
       </button>
-      <button type="button" disabled={!writable} aria-pressed={editMode && !paint} onClick={onEdit}>
-        <Pencil size={20} />
-        <span>Select</span>
+      <button disabled={!writable} aria-pressed={multi && !range} onClick={() => onSelect(false)}>
+        <CheckSquare size={18} />
+        Individual
       </button>
-      <button type="button" onClick={onShifts}>
-        <Layers size={20} />
-        <span>{writable ? 'Shifts' : 'Details'}</span>
+      <button disabled={!writable} aria-pressed={!!paint} onClick={onPaint}>
+        <Paintbrush size={18} />
+        Paint
       </button>
     </nav>
   );
@@ -261,14 +269,20 @@ export function PhoneEditBar({
   shifts,
   clipboard,
   onCopy,
-  onFill,
+  range,
   onPaste,
-  onRepeat,
   onMore,
   onDone,
   onUndo,
 }: any) {
-  const fill = multi && dates.length === 2 && Math.abs(dayNumber(dates[0]) - dayNumber(dates[1])) > 1;
+  const prompt = !multi
+    ? 'Tap destination'
+    : !range
+      ? 'Tap dates'
+      : dates.length === 0
+        ? 'Tap first date'
+        : 'Tap last date';
+  const dateLabel = (d: string) => fmt(d, { day: 'numeric', month: 'short' });
   return (
     <div className="phone-edit-bar">
       {paint ? (
@@ -296,22 +310,18 @@ export function PhoneEditBar({
       ) : (
         <>
           <strong aria-live="polite">
-            {multi ? (dates.length ? dates.length + ' selected' : 'Tap dates') : 'Tap start date'}
+            {multi && dates.length > 0 && (!range || dates.length > 1) ? dates.length + ' selected' : prompt}
+            {multi && dates.length > 0 && range && (
+              <small>
+                {dateLabel(dates[0])}
+                {dates.length > 1 && ' – ' + dateLabel(dates[dates.length - 1])}
+              </small>
+            )}
           </strong>
           {multi ? (
-            <>
-              {fill && (
-                <button type="button" onClick={onFill} aria-label="Select dates between">
-                  Range
-                </button>
-              )}
-              <button type="button" disabled={!dates.length} onClick={() => onCopy(false)}>
-                Copy
-              </button>
-              <button type="button" disabled={!dates.length} onClick={onRepeat}>
-                Repeat
-              </button>
-            </>
+            <button type="button" className="range-copy" disabled={!dates.length} onClick={onCopy}>
+              Copy
+            </button>
           ) : (
             clipboard && (
               <button type="button" onClick={onPaste}>
@@ -343,16 +353,12 @@ export function PhoneCalendarMenu({ onPage, onModal, onClose, onShare, role }: a
   return (
     <Sheet title="Calendar menu" onClose={onClose}>
       <div className="phone-menu-list">
-        {role === 'owner' && <button onClick={onShare}>Share schedule</button>}
-        <button onClick={() => onModal('views')}>Calendar views</button>
-        <button onClick={() => navigate('Today')}>Today &amp; upcoming shifts</button>
-        <button onClick={() => navigate('Insights')}>Summary &amp; hours</button>
-        <button onClick={() => navigate('Patterns')}>Edit schedule</button>
-        <button onClick={() => onModal('options')}>Calendar tools &amp; files</button>
         <button onClick={() => onModal('search')}>Search calendar</button>
+        <button onClick={() => onModal('views')}>Calendar views</button>
+        <button onClick={() => navigate('Insights')}>Summary &amp; hours</button>
+        {role === 'owner' && <button onClick={onShare}>Share schedule</button>}
+        <button onClick={() => onModal('options')}>Calendar tools &amp; files</button>
         <button onClick={() => navigate('More')}>Settings &amp; help</button>
-        <button onClick={() => onModal('app')}>Sync &amp; app status</button>
-        <button onClick={() => onModal('account')}>My account</button>
       </div>
     </Sheet>
   );
@@ -386,18 +392,28 @@ export function PhoneCalendarToolbar({
         aria-label={
           view === 'Week' ? 'Weekly summary and scheduled hours' : 'Monthly summary and scheduled hours'
         }
-        aria-description={overtime?.overtimeEntries
-          ? hours + ' planned hours, ' + overtime.overtimeEntries + ' overtime entries, ' +
-            Math.round(overtime.overtimeHours * 60) + ' timed overtime minutes'
-          : hours + ' planned hours'}
+        aria-description={
+          overtime?.overtimeEntries
+            ? hours +
+              ' planned hours, ' +
+              overtime.overtimeEntries +
+              ' overtime entries, ' +
+              Math.round(overtime.overtimeHours * 60) +
+              ' timed overtime minutes'
+            : hours + ' planned hours'
+        }
         onClick={onSummary}
       >
-        <span><ChartNoAxesColumn size={14} />{Number(hours || 0).toLocaleString(undefined, { maximumFractionDigits: 1 })}h</span>
+        <span>
+          <ChartNoAxesColumn size={14} />
+          {Number(hours || 0).toLocaleString(undefined, { maximumFractionDigits: 1 })}h
+        </span>
         {overtime?.overtimeEntries > 0 && (
           <small className="period-ot">
-            OT {overtime.untimedOvertime
+            OT{' '}
+            {overtime.untimedOvertime
               ? '×' + overtime.overtimeEntries
-              : overtime.overtimeHours.toLocaleString(undefined, {maximumFractionDigits: 2}) + 'h'}
+              : overtime.overtimeHours.toLocaleString(undefined, { maximumFractionDigits: 2 }) + 'h'}
           </small>
         )}
       </button>

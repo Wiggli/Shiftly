@@ -148,3 +148,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - All 200 phone tests passed across Chromium and WebKit, including the full background colour check. Type checking, 140 application tests, build, 12 Pages tests, CalDAV, sharing, edit sync, API and release verifier passed. Only test fixtures were used. Physical iPhone checks remain outstanding.
 - Follow-up review of the January 5 tile found the additional entry count could be truncated. Reserved its width and verified the count and interval fit in Chromium and WebKit. All 200 mobile tests passed again.
 - The hosted browsers detected overflow of the combined interval and count. The count now has a separate line on taller dates, while compact dates give priority to OT. Reran the full mobile suite locally with both clipping assertions intact.
+
+## 15 December 2026 | Everyday tasks and roster copying
+
+- Calendar Edit starts with two-tap range selection. Copy previews one or more cycles, protects existing shifts by default and keeps overtime, leave and notes on their original dates. One Undo reverses the batch.
+- Simplified Add, Today, Schedule, More, Settings and the introductory guide. Search recognises common tasks and opens the corresponding tool, including Appearance for “dark mode”.
+- Checked sample data only, including a 12-day selection copied three times from 1 May to 5 June 2027 and undone. Reviewed installed and browser previews, both orientations, light and dark screens and saved mobile samples. No physical iPhone test.
+- Type checking, build, 141 application tests, 12 Pages tests and 212 mobile tests passed locally. CalDAV, sharing, edit sync, API and standalone release checks also passed.

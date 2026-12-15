@@ -46,11 +46,13 @@ test('two endpoints fill a range and paste protects occupied dates and notes', a
   await day(page, '2027-01-08').click();
   const bar = page.locator('.phone-edit-bar');
   await capture(page, info, 'range-actions');
-  await bar.getByLabel('Select dates between').click();
+  await expect(day(page, '2027-01-06')).toHaveAttribute('aria-pressed', 'true');
   await expect(bar).toContainText('4 selected');
   await bar.getByText('Copy', { exact: true }).click();
+  await button(page, 'Pick on calendar').click();
   await day(page, '2027-01-12').click();
-  await bar.getByText('Paste', { exact: true }).click();
+  await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-12');
+  await page.getByText('Review each date', { exact: true }).click();
   await expect(page.locator('.paste-rows>div')).toHaveCount(4);
   await expect(button(page, 'Choose another date or replace shifts')).toBeDisabled();
   await expect(page.locator('.paste-rows small').first()).toHaveText('Copied · Rest');
@@ -79,4 +81,75 @@ test('night preset creates and assigns one shift while retaining entries', async
   await button(page, 'Save and assign').click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(day(page, '2027-01-05')).toHaveAttribute('aria-label', /Recovery night.*Overtime/);
+});
+
+test('three copies follow the source, require fresh approval and undo together', async ({ page }, info) => {
+  await open(page);
+  await button(page, 'Edit').click();
+  await day(page, '2027-01-08').click();
+  await day(page, '2027-01-05').click();
+  await button(page, 'Copy').click();
+  await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-09');
+  await page.getByLabel('Replace 4 existing shifts').check();
+  await button(page, 'One more copy').click();
+  await expect(page.getByLabel('Replace 8 existing shifts')).not.toBeChecked();
+  await page.getByLabel('Number of copies').fill('3');
+  await button(page, 'Pick on calendar').click();
+  await day(page, '2027-01-09').click();
+  await expect(page.getByLabel('Number of copies')).toHaveValue('3');
+  await expect(page.locator('.copy-result')).toContainText('12 dates');
+  await capture(page, info, 'copy-three');
+  await page.getByLabel('Replace 12 existing shifts').check();
+  await button(page, 'Paste 12 dates').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  for (const d of ['09', '13', '17'])
+    await expect(day(page, '2027-01-' + d)).toHaveAttribute('aria-label', /Rest/);
+  await page.locator('.phone-edit-bar').getByLabel('Undo').click();
+  await expect(day(page, '2027-01-13')).toHaveAttribute('aria-label', /Rest/);
+  await expect(day(page, '2027-01-12')).toHaveAttribute('aria-label', /Night/);
+});
+
+test('common tasks are reachable from Today and a settings search', async ({ page }) => {
+  await open(page);
+  await page.locator('.mobile-nav').getByRole('button', { name: 'Today' }).click();
+  await page.locator('.today-actions').getByText('Overtime').click();
+  await expect(page.getByRole('dialog')).toContainText('Overtime');
+  await button(page, 'Cancel').click();
+  await button(page, 'More').click();
+  const search = page.getByLabel('Find a tool or setting');
+  await search.fill('dark mode');
+  await page.locator('.more-row').filter({ hasText: 'Appearance' }).click();
+  await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
+  await page.locator('.mobile-nav').getByRole('button', { name: 'More' }).click();
+  await search.fill('shift colours');
+  await page.locator('.more-row').filter({ hasText: 'Shift types' }).click();
+  await button(page, 'All settings').click();
+  await page.getByLabel('Find a setting').fill('dark mode');
+  await expect(page.locator('.settings-directory .more-row')).toHaveCount(1);
+  await page.locator('.settings-directory .more-row').click();
+  await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
+});
+
+test('range crosses a month and fills three empty cycles with one undo', async ({page}) => {
+  await open(page);
+  await button(page, 'Schedule').click();
+  await button(page, 'Copy dates from calendar').click();
+  await day(page, '2027-01-30').click();
+  const source = await day(page, '2027-01-30').locator('.cell-shift strong').innerText();
+  await button(page, 'Next month').click();
+  await day(page, '2027-02-02').click();
+  await expect(page.locator('.phone-edit-bar')).toContainText('4 selected');
+  await button(page, 'Copy').click();
+  await page.getByLabel('First destination date').fill('2027-05-01');
+  await page.getByLabel('Number of copies').fill('3');
+  await button(page, 'Paste 12 dates').click();
+  for (const date of ['01','05','09']) {
+    await expect(day(page, '2027-05-' + date).locator('.cell-shift strong')).toHaveText(source);
+  }
+  await expect(day(page, '2027-05-12').locator('.cell-shift')).toHaveCount(1);
+  await expect(day(page, '2027-05-13').locator('.cell-shift')).toHaveCount(0);
+  await page.locator('.phone-edit-bar').getByLabel('Undo').click();
+  for (const date of ['01','05','09','12']) {
+    await expect(day(page, '2027-05-' + date).locator('.cell-shift')).toHaveCount(0);
+  }
 });

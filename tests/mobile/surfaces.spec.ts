@@ -196,7 +196,7 @@ test('pattern builder, event editor, shift editor and onboarding work through co
  await page.getByRole('button',{name:'Shift types Create, edit and restore shifts'}).click();await page.getByRole('button',{name:/Create (?:a )?shift/}).click();
  await page.getByLabel('Shift name',{exact:true}).fill('Sample recovery shift');await inspectSurface(page,info,'shift-editor');
  await page.getByRole('button',{name:'Save shift',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
- await openSample(page);await more(page);await page.getByRole('button',{name:'Getting started Learn the basics'}).click();
+ await openSample(page);await more(page);await page.getByText('Backup, history & guides',{exact:true}).click();await page.getByRole('button',{name:'Getting started Learn the basics'}).click();
  for(let step=1;step<=4;step++){await inspectSurface(page,info,'guide-'+step);if(step<4)await page.getByRole('button',{name:'Continue',exact:true}).click();}
  await page.getByRole('button',{name:'Open my calendar',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
 });

@@ -82,14 +82,6 @@
   .sheet .cycle-options button[aria-pressed=true] {background:var(--planner-wash);color:var(--planner-blue);box-shadow:inset 0 0 0 2px var(--planner-blue)}
 }
 
-.settings-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 20px}
-.settings-shortcuts button {
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
-  min-height:78px;border-radius:16px;background:var(--surface);color:var(--ink);
-  font-size:13px;font-weight:600;box-shadow:var(--planner-shadow);overflow-wrap:anywhere
-}
-.settings-shortcuts svg {color:var(--planner-blue)}
-.settings-shortcuts button:active {background:var(--planner-wash)}
 .sheet .quick-entry-form .time-feedback {padding:10px 12px;border-radius:12px;background:var(--planner-wash);color:var(--ink);margin:8px 0 16px}
 .sheet .quick-entry-form .time-feedback strong {color:var(--planner-blue);font-size:17px}
 .sheet .quick-time-presets button[aria-pressed=true],.sheet .quick-leave-presets button[aria-pressed=true] {
@@ -272,3 +264,45 @@
   .calendar-screen .calendar.week-calendar .month-grid .calendar-cell :is(.week-duty-copy strong,.week-duty-time,.week-duty-time small,.cell-entry,.cell-entry-time,.cell-entry-text,.cell-entry-more) {color:inherit}
   .calendar-screen .calendar.week-calendar .week-duty-icon {background:#ffffff48}
 }
+
+/* Common actions stay visible. Secondary tools open on demand. */
+.calendar-screen .phone-edit-bar>strong {font-size:14px;line-height:18px}
+.phone-edit-bar>strong small {display:block;font-weight:450;color:var(--muted);font-size:12px}
+.calendar-screen .phone-edit-bar .range-copy,.calendar-screen .phone-edit-bar button:has(.lucide-clipboard-paste) {
+  background:var(--planner-blue);color:var(--surface);padding-inline:14px;border-radius:12px;font-weight:650;font-size:14px
+}
+.calendar-screen .phone-calendar-dock {background:var(--surface);border-radius:15px;margin-top:8px;padding:3px}
+.calendar-screen .phone-calendar-dock button[aria-pressed=true] {background:var(--planner-wash);color:var(--planner-blue)}
+.calendar-screen .calendar-main:has(.phone-edit-bar) .calendar .month-grid>.calendar-cell[aria-pressed=false] {opacity:.55}
+.calendar-screen .calendar-main:has(.phone-edit-bar .range-copy:disabled) .calendar .month-grid>.calendar-cell[aria-pressed=false],
+.calendar-screen .calendar-main:has(.phone-paint-choices) .calendar .month-grid>.calendar-cell[aria-pressed=false] {opacity:1}
+.copy-review .copy-source,.copy-review .copy-result {display:grid;gap:4px;font-size:15px;line-height:1.35;margin-bottom:12px}
+.copy-review .copy-source span,.copy-review .copy-hint {color:var(--muted);font-size:14px;line-height:1.4}
+.copy-review .copy-result {padding:12px 14px;border-radius:14px;background:var(--planner-wash);margin:8px 0}
+.copy-review .copy-quantity,.copy-quantity>div,.copy-dates {display:flex;align-items:center;gap:6px}
+.copy-review .copy-quantity {justify-content:space-between;margin-block:8px 14px;font-weight:600;font-size:15px}
+.copy-quantity button,.copy-quantity input[type=number] {height:44px;width:44px;border-radius:12px;background:var(--bg);color:var(--planner-blue);display:grid;place-items:center}
+.copy-quantity input[type=number] {width:64px;text-align:center;padding:0;appearance:textfield;color:var(--ink);font-size:17px}
+.copy-quantity input::-webkit-inner-spin-button {appearance:none}
+.copy-quantity button:disabled {opacity:.4}
+.copy-dates {flex-wrap:wrap;justify-content:space-between}
+.copy-dates button {color:var(--planner-blue);min-height:44px;padding:0;font-size:14px}
+.copy-review .copy-hint {margin:8px 0 14px}
+.copy-review .paste-replace {font-weight:600}
+.today-actions {display:flex;gap:6px;margin-top:10px}
+.today-actions button {background:#ffffff1a;color:white;font-size:14px;font-weight:600;border-radius:12px;min-height:44px;flex:1}
+.settings-directory>input {font-size:16px;border:0;border-radius:13px;width:100%;padding:12px 14px;background:var(--surface);color:var(--ink)}
+.simple-options .menu-section-label {margin:16px 4px 8px}
+.app-shell .simple-options .more-row {padding:11px 14px;gap:12px}
+.app-shell .simple-options .menu-icon {width:34px;height:34px;border-radius:11px}
+.app-shell .copy-schedule {margin:0 0 14px;background:var(--planner-wash);color:var(--planner-blue)}
+.sheet .add-entry-menu {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet .add-entry-menu>button {background:var(--planner-wash);color:var(--planner-blue);border-radius:13px;justify-content:center;text-align:center;border:0;padding:12px 6px;min-height:52px;font-weight:600}
+.sheet .add-entry-menu>details {grid-column:1/-1}
+@media screen and (max-width:370px) {
+  .calendar-screen .phone-edit-bar>strong {font-size:12px}
+  .calendar-screen .phone-calendar-dock button {font-size:12px;gap:3px}
+  .calendar-screen .phone-calendar-dock svg {width:15px}
+}
+.app-shell .today-feature .today-actions {width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell .today-feature .today-actions button {width:100%;padding-inline:3px}

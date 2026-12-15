@@ -138,3 +138,18 @@ test('Continuation keeps the phase of a partially completed cycle without modify
  assert.equal(next.until,undefined);assert.equal(p.items[0],'day');
  assert.throws(()=>continuePattern({...p,until:undefined},'b'));
 });
+
+test('copy count respects calendar days, sparse spacing and single-operation limits',()=>{
+ const {selectDates,repeatedBlock,copyLimit}=require('../lib/roster-planning.ts');
+ const dates=selectDates(['2027-01-02'],'2026-12-30',true);
+ assert.equal(dates.length,4);
+ const s=base(),block=Edit.copyBlock(s,dates),copies=repeatedBlock(block,3);
+ const saved=Edit.pasteBlock(s,copies,'2027-01-03');
+ assert.equal(saved.length,12);
+ assert.equal(saved.at(-1).data.date,'2027-01-14');
+ assert.deepEqual(saved.slice(8).map(x=>x.data.shiftId),block.entries.map(x=>x.shiftId));
+ assert.deepEqual(repeatedBlock(Edit.copyBlock(s,[dates[0],dates[3]]),2).entries.map(x=>x.offset),[0,3,4,7]);
+ for(const n of [0,-1,1.2,NaN,copyLimit(block)+1])assert.throws(()=>repeatedBlock(block,n));
+ assert.throws(()=>repeatedBlock({...block,cut:true},2));
+ assert.equal(block.entries.length,4);
+});

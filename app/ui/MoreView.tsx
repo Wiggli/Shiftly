@@ -1,6 +1,8 @@
 'use client';
+import { matchesTool } from './toolSearch';
 import { useState } from 'react';
 import {
+  CalendarRange,
   SlidersHorizontal,
   Layers,
   X,
@@ -16,7 +18,22 @@ import {
   Info,
   Clock,
 } from 'lucide-react';
-export default function MoreView({ onPage, onModal, onSettings, shared = false, scheduleTitle }: any) {
+type MenuTool = readonly [
+  title: string,
+  description: string,
+  icon: typeof CalendarDays,
+  action: () => void,
+  tone: 'gray' | 'blue' | 'purple' | 'green' | 'orange',
+];
+
+export default function MoreView({
+  onRange,
+  onPage,
+  onModal,
+  onSettings,
+  shared = false,
+  scheduleTitle,
+}: any) {
   const [filter, setFilter] = useState('');
   const query = filter.trim().toLowerCase();
   const settings = onSettings || (() => onPage('Settings'));
@@ -64,10 +81,11 @@ export default function MoreView({ onPage, onModal, onSettings, shared = false, 
     ['Shift types', 'Create, edit and restore shifts', Layers, () => settings('shifts'), 'orange'],
     ['Schedule spaces', 'Calendars and time zones', CalendarDays, () => settings('calendars'), 'blue'],
   ] as const;
-  const results = [...shortcuts, ...primary, ...extra].filter(([title, description]) =>
-    (title + ' ' + description).toLowerCase().includes(query)
+  const copy = ['Copy dates', 'Repeat a range of shifts', CalendarRange, onRange, 'blue'] as const;
+  const results = [...shortcuts, ...primary, ...extra, ...(onRange ? [copy] : [])].filter(
+    ([title, description]) => matchesTool(query, title, description)
   );
-  const rows = (items: typeof primary | typeof extra | typeof results) => (
+  const rows = (items: readonly MenuTool[]) => (
     <div className="more-menu">
       {items.map(([title, description, Icon, action, tone]) => (
         <button key={title} className="more-row" onClick={action}>
@@ -113,22 +131,18 @@ export default function MoreView({ onPage, onModal, onSettings, shared = false, 
         )
       ) : (
         <>
-          <div className="settings-shortcuts" role="group" aria-label="Quick settings">
-            {shortcuts.map(([title, description, Icon, action]) => (
-              <button key={title} onClick={action} aria-description={description}>
-                <Icon size={21} />
-                {title === 'Schedule spaces' ? 'Calendars' : title}
-              </button>
-            ))}
-          </div>
-          <section aria-label="App and calendar">
-            <h2 className="menu-section-label">App &amp; calendar</h2>
-            {rows(primary)}
+          <section aria-label="Schedule tools">
+            <h2 className="menu-section-label">Schedule</h2>
+            {rows([primary[0], extra[0], extra[1]])}
           </section>
-          <section aria-label="Tools and support">
-            <h2 className="menu-section-label">Tools &amp; support</h2>
-            {rows(extra)}
+          <section aria-label="Preferences and access">
+            <h2 className="menu-section-label">Preferences &amp; access</h2>
+            {rows([primary[1], primary[2], primary[3], primary[4]])}
           </section>
+          <details className="disclosure">
+            <summary>Backup, history &amp; guides</summary>
+            {rows(extra.slice(2))}
+          </details>
         </>
       )}
     </div>

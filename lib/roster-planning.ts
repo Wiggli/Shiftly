@@ -73,3 +73,29 @@ export function fillSelection(dates: string[]) {
   const sorted = [...dates].sort();
   return dateRange(sorted[0], sorted[sorted.length - 1]);
 }
+
+// A paste must fit one calendar operation so one Undo restores all copies.
+export function copyLimit(block: RosterBlock) {
+  return block.cut ? 1 : Math.floor(1000 / Math.max(1, block.entries.length));
+}
+
+export function repeatedBlock(block: RosterBlock, copies: number): RosterBlock {
+  const limit = copyLimit(block);
+  if (!Number.isInteger(copies) || copies < 1 || copies > limit)
+    throw Error('Choose a whole number from 1 to ' + limit + '.');
+  if (copies === 1) return block;
+  const span = dayNumber(block.end) - dayNumber(block.start) + 1;
+  return {
+    ...block,
+    end: addDays(block.start, span * copies - 1),
+    entries: Array.from({ length: copies }, (_, i) =>
+      block.entries.map((entry) => ({ ...entry, offset: entry.offset + i * span }))
+    ).flat(),
+  };
+}
+
+export function selectDates(current: string[], date: string, range: boolean) {
+  if (!range) return current.includes(date) ? current.filter((d) => d !== date) : [...current, date];
+  if (current.length !== 1) return [date];
+  return current[0] === date ? [] : fillSelection([current[0], date]);
+}
