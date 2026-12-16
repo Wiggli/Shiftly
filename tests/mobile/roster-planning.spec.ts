@@ -42,13 +42,13 @@ test('dated roster suggests its complete cycle and starts after the last saved d
 test('two endpoints fill a range and paste protects occupied dates and notes', async ({ page }, info) => {
   await open(page, 'dates', 'dark');
   await button(page, 'Edit').click();
-  await day(page, '2027-01-05').click();
+  await day(page, '2027-01-05').click({ delay: 600 });
   await day(page, '2027-01-08').click();
   const bar = page.locator('.phone-edit-bar');
   await capture(page, info, 'range-actions');
   await expect(day(page, '2027-01-06')).toHaveAttribute('aria-pressed', 'true');
   await expect(bar).toContainText('4 selected');
-  await bar.getByText('Copy', { exact: true }).click();
+  await button(page, 'Copy').click();
   await button(page, 'Pick on calendar').click();
   await day(page, '2027-01-12').click();
   await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-12');
@@ -86,7 +86,7 @@ test('night preset creates and assigns one shift while retaining entries', async
 test('three copies follow the source, require fresh approval and undo together', async ({ page }, info) => {
   await open(page);
   await button(page, 'Edit').click();
-  await day(page, '2027-01-08').click();
+  await day(page, '2027-01-08').click({ delay: 600 });
   await day(page, '2027-01-05').click();
   await button(page, 'Copy').click();
   await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-09');
@@ -167,13 +167,13 @@ test('More exposes the full directory and opens the detected rotation', async ({
     'Appearance',
     'Overtime',
     'Compare schedules',
-    'Paint shifts',
+    'Apply shift to dates',
     'Calendar tools',
     'Account',
   ]) {
     await expect(directory.getByText(name, { exact: true })).toBeVisible();
   }
-  await page.getByLabel('Jump to tools').selectOption({label:'Files & history'});
+  await page.getByLabel('Jump to tools').selectOption({ label: 'Files & history' });
   await expect(directory.getByText('Backup & files', { exact: true })).toBeInViewport();
   await page.getByLabel('Find a tool or setting').fill('continue shift pattern');
   await directory.getByText('Continue existing roster').click();
@@ -183,9 +183,9 @@ test('More exposes the full directory and opens the detected rotation', async ({
 test('Repeat previews selected shifts without opening the editing menu', async ({ page }) => {
   await open(page);
   await button(page, 'Edit').click();
-  await day(page, '2027-01-05').click();
+  await day(page, '2027-01-05').click({ delay: 600 });
   await day(page, '2027-01-16').click();
-  await page.locator('.phone-edit-bar').getByText('Repeat', { exact: true }).click();
+  await button(page, 'Repeat').click();
   await expect(page.getByLabel('Start date (day 1)')).toHaveValue('2027-01-17');
 });
 
@@ -201,6 +201,75 @@ test('viewers see navigation without write shortcuts', async ({ page }) => {
   await button(page, 'More').click();
   await expect(page.locator('.grouped-menu').getByText('Calendar views', { exact: true })).toBeVisible();
   await expect(
-    page.locator('.more-row').filter({ hasText: /Copy dates|Continue existing|Paint shifts|Build a pattern/ })
+    page
+      .locator('.more-row')
+      .filter({ hasText: /Copy dates|Continue existing|Apply shift to dates|Build a pattern/ })
   ).toHaveCount(0);
+});
+
+test('Edit starts quietly, taps toggle separate dates and drag fills the days between', async ({
+  page,
+}, info) => {
+  await open(page, 'dates', 'dark');
+  await button(page, 'Edit').click();
+  const actions = page.getByRole('group', { name: 'Selected date actions' });
+  await expect(actions).toHaveCount(0);
+  await expect(page.locator('.phone-edit-bar button')).toHaveCount(1);
+  await capture(page, info, 'edit-start');
+  const start = day(page, '2027-01-05'),
+    end = day(page, '2027-01-16');
+  await start.tap();
+  await end.tap();
+  await expect(page.locator('[data-roster-date][aria-pressed=true]')).toHaveCount(2);
+  await expect(page.locator('.phone-edit-bar')).toContainText('Separate dates');
+  await start.tap();
+  await end.tap();
+  await expect(actions).toHaveCount(0);
+  const a = await start.boundingBox(),
+    b = await end.boundingBox();
+  await page.mouse.move(a!.x + a!.width / 2, a!.y + a!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b!.x + b!.width / 2, b!.y + b!.height / 2, { steps: 10 });
+  await page.mouse.up();
+  await expect(page.locator('[data-roster-date][aria-pressed=true]')).toHaveCount(12);
+  await expect(actions).toBeInViewport({ ratio: 1 });
+  await capture(page, info, 'edit-drag');
+  await button(page, 'More date actions').click();
+  await button(page, 'Deselect all').click();
+  await expect(actions).toHaveCount(0);
+});
+
+test('hold a start date and finish in the next month', async ({ page }) => {
+  await open(page);
+  await button(page, 'Edit').click();
+  await day(page, '2027-01-30').click({ delay: 600 });
+  await expect(page.locator('.phone-edit-bar')).toContainText('Tap the last date');
+  await button(page, 'Next month').click();
+  await day(page, '2027-02-02').click();
+  await expect(page.locator('.phone-edit-bar')).toContainText('4 selected');
+  await button(page, 'Copy').click();
+  await expect(page.getByLabel('First destination date')).toHaveValue('2027-02-03');
+});
+
+test('change separate dates and undo without changing the shift between them', async ({ page }) => {
+  await open(page);
+  await button(page, 'Edit').click();
+  const first = day(page, '2027-01-05'),
+    middle = day(page, '2027-01-06'),
+    last = day(page, '2027-01-07');
+  const original = await first.getAttribute('aria-label');
+  const skip = await middle.getAttribute('aria-label');
+  await first.tap();
+  await last.tap();
+  await button(page, 'Change shift').click();
+  page.once('dialog', (dialog) => dialog.accept());
+  await button(page, 'Assign Night').click();
+  await expect(first).toHaveAttribute('aria-label', /Night/);
+  await expect(last).toHaveAttribute('aria-label', /Night/);
+  await expect(middle).toHaveAttribute('aria-label', skip!);
+  await button(page, 'Undo').click();
+  await expect(first).toHaveAttribute('aria-label', original!);
+  await expect(button(page, 'Undo')).toHaveCount(0);
+  await button(page, 'Redo').click();
+  await expect(first).toHaveAttribute('aria-label', /Night/);
 });

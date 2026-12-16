@@ -121,10 +121,10 @@ export default function MoreView({
             'Edit shifts',
             [
               ['Change a shift', 'Choose or create a duty for ' + date, Layers, () => onModal('day'), 'blue'],
-              ['Paint shifts', 'Pick a shift and tap dates to assign it', Paintbrush, onPaint, 'purple'],
+              ['Apply shift to dates', 'Pick a shift and tap dates to assign it', Paintbrush, onPaint, 'purple'],
               [
                 'Move or clear shifts',
-                'Select dates, then tap Tools to cut, clear or fill them',
+                'Select dates, then tap More to move or clear shifts',
                 CalendarDays,
                 onRange,
                 'orange',

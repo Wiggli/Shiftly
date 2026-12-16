@@ -19,6 +19,7 @@ const terms: Record<string, string> = {
   'Calendar tools': 'ics csv files print import export jump go to date undo redo fill',
   'Calendar views': 'month week year together list agenda',
   'Compare schedules': 'compare overlay together partner',
+  'Apply shift to dates': 'paint brush drag assign shifts',
   Overtime: 'OT extra hours',
   Leave: 'absence holiday vacation study sick annual',
   Note: 'notes reminder',

@@ -17,7 +17,7 @@ export default function RosterEditTools({paint,setPaint,multi,setMulti,dates,set
   <p className="edit-save-status" role="status">{status} · Changes save as you edit.</p>
   <div className="segmented edit-mode-tabs" aria-label="Editing tool">
    <button aria-pressed={mode==='select'} className={mode==='select'?'active':''} onClick={()=>chooseMode('select')}><CheckSquare size={17}/>Select</button>
-   <button aria-pressed={mode==='paint'} className={mode==='paint'?'active':''} onClick={()=>chooseMode('paint')}><Paintbrush size={17}/>Paint</button>
+   <button aria-pressed={mode==='paint'} className={mode==='paint'?'active':''} onClick={()=>chooseMode('paint')}><Paintbrush size={17}/>Apply shift</button>
    <button disabled={!block} aria-pressed={mode==='paste'} className={mode==='paste'?'active':''} onClick={()=>chooseMode('paste')}><ClipboardPaste size={17}/>Paste</button>
   </div>
   {mode==='paint'?<><p className="hint">Choose a duty, then tap or drag across dates. Leave adds an annotation while keeping the duty.</p><div className="paint-palette">{shifts.map((shift:Shift)=><button aria-pressed={paint===shift.id} aria-label={'Paint '+shift.name} className={paint===shift.id?'active':''} key={shift.id} onClick={()=>setPaint(shift.id)}><ShiftChip shift={shift} compact/></button>)}<button className={'quiet-button '+(paint==='__erase__'?'active':'')} aria-pressed={paint==='__erase__'} onClick={()=>setPaint('__erase__')}><Trash2 size={17}/>Erase duty</button></div></>:mode==='select'?<>

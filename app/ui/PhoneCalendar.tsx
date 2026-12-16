@@ -9,19 +9,15 @@ import {
   ChevronLeft,
   ChevronRight,
   MoreHorizontal,
-  Paintbrush,
   Pencil,
-  CalendarRange,
-  CheckSquare,
   Check,
-  ClipboardPaste,
   Undo2,
   Trash2,
   ChartNoAxesColumn,
   Heart,
   Plus,
 } from 'lucide-react';
-import type { Event, Shift } from '../../lib/engine';
+import { dayNumber, type Event, type Shift } from '../../lib/engine';
 import { fmt, ShiftChip, Sheet } from './primitives';
 import { AccountAvatar } from './AccountPanel';
 
@@ -243,22 +239,21 @@ export function PhoneDayPeek({
     </section>
   );
 }
-export function PhoneCalendarDock({ writable, paint, range, multi, onSelect, onPaint }: any) {
+export function PhoneCalendarDock({
+  change,
+  copy,
+  repeat,
+  more,
+}: Record<'change' | 'copy' | 'repeat' | 'more', () => void>) {
   return (
-    <nav className="phone-calendar-dock" aria-label="Selection mode">
-      <button disabled={!writable} aria-pressed={multi && range} onClick={() => onSelect(true)}>
-        <CalendarRange size={18} />
-        Range
+    <div className="phone-calendar-dock selection-actions" role="group" aria-label="Selected date actions">
+      <button onClick={change}>Change shift</button>
+      <button onClick={copy}>Copy</button>
+      <button onClick={repeat}>Repeat</button>
+      <button aria-label="More date actions" onClick={more}>
+        More
       </button>
-      <button disabled={!writable} aria-pressed={multi && !range} onClick={() => onSelect(false)}>
-        <CheckSquare size={18} />
-        Individual
-      </button>
-      <button disabled={!writable} aria-pressed={!!paint} onClick={onPaint}>
-        <Paintbrush size={18} />
-        Paint
-      </button>
-    </nav>
+    </div>
   );
 }
 export function PhoneEditBar({
@@ -268,31 +263,34 @@ export function PhoneEditBar({
   dates,
   shifts,
   clipboard,
-  onCopy,
-  onRepeat,
   range,
-  onPaste,
-  onMore,
   onDone,
   onUndo,
+  onRedo,
 }: any) {
+  const separate =
+    dates.length > 1 && dayNumber(dates[dates.length - 1]) - dayNumber(dates[0]) + 1 !== dates.length;
+  const waiting = range && dates.length === 1;
   const prompt = !multi
-    ? 'Tap destination'
-    : !range
-      ? 'Tap dates'
-      : dates.length === 0
-        ? 'Tap first date'
-        : 'Tap last date';
-  const dateLabel = (d: string) => fmt(d, { day: 'numeric', month: 'short' });
+    ? clipboard?.cut
+      ? 'Tap where to move'
+      : 'Tap where to paste'
+    : waiting
+      ? 'Tap the last date'
+      : dates.length
+        ? dates.length + ' selected'
+        : range
+          ? 'Tap the first date'
+          : 'Tap dates or drag to select';
   return (
     <div className="phone-edit-bar">
       {paint ? (
-        <div className="phone-paint-choices" role="group" aria-label="Paint duty">
+        <div className="phone-paint-choices" role="group" aria-label="Choose shift to apply">
           {shifts.map((shift: Shift) => (
             <button
               type="button"
               key={shift.id}
-              aria-label={'Paint ' + shift.name}
+              aria-label={'Apply ' + shift.name}
               aria-pressed={paint === shift.id}
               onClick={() => setPaint(shift.id)}
             >
@@ -309,37 +307,31 @@ export function PhoneEditBar({
           </button>
         </div>
       ) : (
-        <>
-          <strong aria-live="polite">
-            {multi && dates.length > 0 && (!range || dates.length > 1) ? dates.length + ' selected' : prompt}
-            {multi && dates.length > 0 && range && (
-              <small>
-                {dateLabel(dates[0])}
-                {dates.length > 1 && ' – ' + dateLabel(dates[dates.length - 1])}
-              </small>
-            )}
-          </strong>
-          {multi ? (
-            <button type="button" className="range-copy" disabled={!dates.length} onClick={onCopy}>
-              Copy
-            </button>
-          ) : (
-            clipboard && (
-              <button type="button" onClick={onPaste}>
-                <ClipboardPaste size={17} />
-                {clipboard.cut ? 'Move' : 'Paste'}
-              </button>
-            )
+        <strong aria-live="polite">
+          {prompt}
+          {multi && dates.length === 0 && (
+            <small>{range ? 'Then tap the last date' : 'Hold the first date for a longer range'}</small>
           )}
-          {multi && dates.length > 0 && <button className="range-repeat" type="button" onClick={onRepeat}>Repeat</button>}
-          <button type="button" aria-label="More editing tools" onClick={onMore}>
-            Tools
-          </button>
-        </>
+          {multi && separate && <small>Separate dates</small>}
+          {multi && !separate && dates.length > 0 && (
+            <small>
+              {waiting ? 'Starting ' : ''}
+              {fmt(dates[0], { day: 'numeric', month: 'short' })}
+              {dates.length > 1 && ' – ' + fmt(dates[dates.length - 1], { day: 'numeric', month: 'short' })}
+            </small>
+          )}
+        </strong>
       )}
-      <button type="button" className="phone-edit-undo" aria-label="Undo" onClick={onUndo}>
-        <Undo2 size={18} />
-      </button>
+      {onUndo && (
+        <button type="button" className="phone-edit-undo" aria-label="Undo" onClick={onUndo}>
+          <Undo2 size={18} />
+        </button>
+      )}
+      {onRedo && (
+        <button type="button" onClick={onRedo}>
+          Redo
+        </button>
+      )}
       <button type="button" className="phone-edit-done" onClick={onDone}>
         <Check size={16} />
         Done

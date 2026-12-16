@@ -57,8 +57,10 @@ test('Week hours open the same seven-day totals instead of the full month',async
 test('Linked patterns show cycle status, preserve manual duties and explain an end date',async({page},info)=>{
  await page.clock.install({time:new Date('2026-10-20T10:00:00Z')});
  await openSample(page,'dark','rotation');
- await page.getByRole('button',{name:'Edit',exact:true}).click();await page.getByRole('button',{name:'Paint',exact:true}).click();
- await page.getByRole('button',{name:'Paint Off',exact:true}).click();await page.locator('[data-roster-date="2026-10-19"]').click();
+ await page.getByRole('button',{name:'Edit',exact:true}).click();await page.locator('[data-roster-date="2026-10-19"]').click();
+ await page.getByRole('button',{name:'Change shift',exact:true}).click();
+ page.once('dialog',dialog=>dialog.accept());
+ await page.getByRole('dialog').getByRole('button',{name:'Assign Off',exact:true}).click();
  await page.locator('.phone-edit-bar').getByRole('button',{name:'Done',exact:true}).click();
  await expect(page.locator('[data-roster-date="2026-10-19"]')).toHaveAttribute('aria-label',/Off/);
  await page.locator('.mobile-nav').getByRole('button',{name:'Schedule',exact:true}).click();
@@ -219,8 +221,8 @@ test('Agenda, Year and edit tools remain usable from the calendar menu',async({p
  await openSample(page);await page.getByRole('button',{name:'Edit',exact:true}).click();
  await page.locator('[data-roster-date="2026-10-19"]').click();await page.locator('[data-roster-date="2026-10-20"]').click();
  await expect(page.locator('.phone-edit-bar')).toContainText('2 selected');
- await page.getByRole('button',{name:'More editing tools',exact:true}).click();await inspectSurface(page,info,'edit-tools');
- await expect(page.getByRole('dialog')).toContainText('Copy');
+ await page.getByRole('button',{name:'More date actions',exact:true}).click();await inspectSurface(page,info,'edit-tools');
+ await expect(page.getByRole('dialog')).toContainText('Move shifts');
  await openSample(page);await page.getByRole('button',{name:'Calendar menu',exact:true}).click();
  await page.getByRole('button',{name:'Calendar tools & files',exact:true}).click();
  await expect(page.locator('details[open] > summary').filter({hasText:'Export or print calendar'})).toBeVisible();await inspectSurface(page,info,'calendar-files');

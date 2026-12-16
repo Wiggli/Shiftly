@@ -169,3 +169,10 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - During a shift crossing midnight, quick entries default to today's date with a visible choice of shift start or today. Checked that a private sample note saved at 03:00 appears only under the chosen date and opens in the editor.
 - Reduced repeated setup and continuation controls on Schedule and replaced the seven directory jump buttons with a single selector. Preserved assignment, leave, overtime, permissions and schedule calculations.
 - Inspected the installed and browser previews, saved samples, both orientations and themes. Passed type checking, build, 141 application, 12 Pages and 232 mobile tests, CalDAV, sharing, edit sync, API and standalone release checks. No physical device or real roster changes.
+
+## 16 December 2026 | Direct date selection on phones
+
+- Edit opens with a short hint and Done. Tap separate dates, drag a span, or hold the first date and tap the end across months. The dedicated Copy dates shortcut keeps its two-tap range workflow.
+- Selected dates reveal Change shift, Copy, Repeat and More. Move, clear, date fields and bulk selections stay available. Undo and Redo follow actual history. The shift-first action is available under More as Apply shift to dates.
+- Tested disjoint assignments, Undo and Redo, long presses, drags, month boundaries, repeat previews and copy protection. Chromium touch simulation also selected a 12-day sample by dragging and by holding, then pasted 36 dates and undid the batch. No real roster edits or physical iPhone test.
+- Reviewed light and dark screenshots plus installed and browser previews in both orientations. Type check, build, 141 application tests, 12 Pages tests, 244 mobile checks, CalDAV, sharing, edit sync, API and standalone release checks passed locally.
