@@ -176,3 +176,9 @@ certify physical iPhone safe areas, keyboard behaviour, Safari chrome or VoiceOv
 - Selected dates reveal Change shift, Copy, Repeat and More. Move, clear, date fields and bulk selections stay available. Undo and Redo follow actual history. The shift-first action is available under More as Apply shift to dates.
 - Tested disjoint assignments, Undo and Redo, long presses, drags, month boundaries, repeat previews and copy protection. Chromium touch simulation also selected a 12-day sample by dragging and by holding, then pasted 36 dates and undid the batch. No real roster edits or physical iPhone test.
 - Reviewed light and dark screenshots plus installed and browser previews in both orientations. Type check, build, 141 application tests, 12 Pages tests, 244 mobile checks, CalDAV, sharing, edit sync, API and standalone release checks passed locally.
+
+## Copy from a single date
+
+- Reproduced a dead end: Copy shift from a date's details entered destination-picking mode after the old Paste button was removed. Tapping the destination could not open a review.
+- Use the same review as copying a selection. It offers the next day by default, keeps the source visible when closed, and still supports picking a destination on the calendar.
+- The fictional phone regression checks protected dates, overtime and notes staying on the source, and one Undo. The roster engine, sharing, and persistence are unchanged.
