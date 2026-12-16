@@ -273,3 +273,29 @@ test('change separate dates and undo without changing the shift between them', a
   await button(page, 'Redo').click();
   await expect(first).toHaveAttribute('aria-label', /Night/);
 });
+
+test('Copy shift from date details opens review and the next date tap chooses a destination', async ({ page }, info) => {
+  await open(page, 'dates', 'dark');
+  const source = day(page, '2027-01-05');
+  const original = await source.getAttribute('aria-label');
+  const duty = await source.locator('.cell-shift strong').innerText();
+  await button(page, 'Add').click();
+  await button(page, 'Shift').click();
+  await button(page, 'Copy shift').click();
+  await expect(page.getByRole('dialog', { name: 'Paste shifts' })).toBeVisible();
+  await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-06');
+  await button(page, 'Pick on calendar').click();
+  await day(page, '2027-01-12').tap();
+  await expect(page.getByLabel('First destination date')).toHaveValue('2027-01-12');
+  await expect(button(page, 'Choose another date or replace shifts')).toBeDisabled();
+  await capture(page, info, 'copy-one-duty-protects-existing');
+  await page.getByLabel('First destination date').fill('2027-05-01');
+  await button(page, 'Paste 1 date').click();
+  const destination = day(page, '2027-05-01');
+  await expect(destination.locator('.cell-shift strong')).toHaveText(duty);
+  await expect(destination).not.toHaveAttribute('aria-label', /Overtime|Daily note/);
+  await button(page, 'Undo').click();
+  await expect(destination.locator('.cell-shift')).toHaveCount(0);
+  await page.getByLabel('Jump to month').filter({ visible: true }).fill('2027-01');
+  await expect(source).toHaveAttribute('aria-label', original!);
+});

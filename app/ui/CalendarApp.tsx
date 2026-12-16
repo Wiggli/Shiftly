@@ -118,7 +118,8 @@ const selectionEvents = useDateSelection(selecting,dates,setStrokeDates,(next,wa
  setDates(next);setRangeMode(waiting);
 });
 function finishRosterEdit(){setStrokeDates([]);setPickedCopies(null);setEditMode(false);setPaint('');setMulti(false);setDates([]);}
-function startRosterEdit(){setPickedCopies(null);setRangeMode(false);closeAll();setPage('Calendar');if(!['Month','Week'].includes(view))setView('Month');setEditMode(true);setPaint('');setMulti(true);setDates([]);}
+function selectRosterDates(sourceDates:string[]=[]){setPickedCopies(null);setRangeMode(false);setPage('Calendar');if(!['Month','Week'].includes(view))setView('Month');setEditMode(true);setPaint('');setMulti(true);setDates(sourceDates);}
+function startRosterEdit(){closeAll();selectRosterDates();}
 function startPhonePaint(){setPickedCopies(null);if(editMode&&paint){finishRosterEdit();return;}closeAll();setEditMode(true);setMulti(false);setDates([]);setPaint(dayShift?.id||choices.find((shift:Shift)=>shift.category==='Work')?.id||choices[0]?.id||'__erase__');}
 function pasteTarget(date:string){setSelected(date);setMonth(date.slice(0,7));setDates([]);}
 useEffect(()=>{if(page!=='Calendar'||s?.role==='viewer')finishRosterEdit();},[page,s?.role]);
@@ -138,13 +139,16 @@ function copyDates(cut:boolean){
   notice(cut?'Tap the first destination date.':'Select a destination, then tap Paste.');
  }catch(e:any){notice(e.message);}
 }
-function reviewSelection(){
+function openCopyReview(sourceDates:string[],fromDay=false){
  try{
+  const block=copyBlock(s,sourceDates);
+  if(fromDay)selectRosterDates(sourceDates);
   setPickedCopies(null);
-  setBlockClipboard(copyBlock(s,dates));
+  setBlockClipboard(block);
   setModal('paste-review');
  }catch(e:any){notice(e.message);}
 }
+function reviewSelection(){openCopyReview(dates);}
 function pickDestination(copies:number){
  if(!blockClipboard)return;
  setPickedCopies(copies);
@@ -207,7 +211,7 @@ async function saveEntry(input:Event){const {_draft,...event}=input as Event&{_d
 function openEvent(event?:Event){if(!event&&page==='Today')setSelected(now);setEditing(event||null);setModal('event');}
 function activePattern(){return [...s.patterns].reverse().find((p:Pattern)=>selected>=p.start&&(!p.until||selected<=p.until)&&(p.repeat===0||(Date.parse(selected)-Date.parse(p.start))/86400000<p.items.length*p.repeat));}
 function editRotationFromDay(){const original=activePattern();if(!original)return;setEditing(scheduleFromDate(original,selected,uid()));setModal('pattern');}
-function dayPanel(){return <DayDetails date={selected} roster={{...activeRoster,name:scheduleIdentity(s.calendar,activeRoster,s.role).title}} shift={dayShift} events={dayEvents} shifts={choices} writable={writable} onAssign={assign} onShift={()=>{setEditing(null);setModal('day-shift');}} onEvent={openEvent} onQuickEntry={(kind:QuickEntryKind)=>{if(kind==='appointment'){setEditing(quickEntryDraft(kind,selected));setModal('event');}else startQuickEntry(kind);}} onCopy={()=>{setPickedCopies(null);setBlockClipboard(copyBlock(s,[selected]));closeAll();setEditMode(true);setMulti(false);setPaint('');pasteTarget(addDays(selected,1));notice('Select a destination, then tap Paste.');}} onPaste={pasteDates} canPaste={!!blockClipboard&&!blockClipboard.cut} onRepeat={()=>{setEditing({id:uid(),name:'My repeating schedule',items:dayShift?[dayShift.id]:[],start:selected,repeat:0});setModal('pattern');}} onRotation={activePattern()?editRotationFromDay:undefined} comparisons={comparedRosters.map(r=>({...r,shift:resolveShift(rosterSnapshot(api.s,r.id),selected)}))} onRoster={selectRoster}/>;}
+function dayPanel(){return <DayDetails date={selected} roster={{...activeRoster,name:scheduleIdentity(s.calendar,activeRoster,s.role).title}} shift={dayShift} events={dayEvents} shifts={choices} writable={writable} onAssign={assign} onShift={()=>{setEditing(null);setModal('day-shift');}} onEvent={openEvent} onQuickEntry={(kind:QuickEntryKind)=>{if(kind==='appointment'){setEditing(quickEntryDraft(kind,selected));setModal('event');}else startQuickEntry(kind);}} onCopy={()=>openCopyReview([selected],true)} onPaste={pasteDates} canPaste={!!blockClipboard&&!blockClipboard.cut} onRepeat={()=>{setEditing({id:uid(),name:'My repeating schedule',items:dayShift?[dayShift.id]:[],start:selected,repeat:0});setModal('pattern');}} onRotation={activePattern()?editRotationFromDay:undefined} comparisons={comparedRosters.map(r=>({...r,shift:resolveShift(rosterSnapshot(api.s,r.id),selected)}))} onRoster={selectRoster}/>;}
 function rosterEditor(){return <RosterEditTools paint={paint} setPaint={setPaint} multi={multi} setMulti={setMulti} dates={dates} setDates={setDates} shifts={choices} month={month} selected={selected} onTarget={pasteTarget} onAssign={bulkAssign} onCopy={copyDates} onPaste={pasteDates} onRepeat={repeatDates} clipboard={blockClipboard} onUndo={api.undo} onRedo={api.redo} status={api.status} onRepeatCopy={()=>repeatCopiedPattern()} onNewPattern={()=>{setEditing(null);setModal('pattern-choice');}} onSavedPatterns={()=>setModal('place-pattern')} onDone={finishRosterEdit}/>;}
 function selectedDayPanel(){return <SelectedDaySummary onDate={(date:string)=>{setSelected(date);setMonth(date.slice(0,7));}} date={selected} shift={dayShift} events={dayEvents} shifts={choices} writable={writable} onAssign={(id:string)=>assign(id,[selected])} onEdit={()=>setModal('day')} onAddNote={()=>startQuickEntry('note')} onEditEntry={openEvent} onQuickEntry={(kind)=>{if(kind==='appointment'){setEditing(quickEntryDraft(kind,selected));setModal('event');}else startQuickEntry(kind);}} onAddEntry={()=>openEvent()}>{!fitCalendar&&quickDraft&&(quickDraft.date===selected?<QuickEntryForm timezone={s.calendar.timezone} key={quickDraft.id} value={quickDraft} shifts={choices} writable={writable} onChange={updateQuickDraft} onSave={saveEntry} onCancel={()=>clearQuickDraft()} onMore={()=>{setEditing({...quickDraft,_draft:true});setModal('event');}}/>:<button className="quiet-button unfinished-entry" onClick={()=>{setSelected(quickDraft.date);setMonth(quickDraft.date.slice(0,7));}}>Continue unfinished entry for {fmt(quickDraft.date)}</button>)}</SelectedDaySummary>;}
 const lastTarget=useRef('');
